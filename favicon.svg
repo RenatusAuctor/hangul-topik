@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#2C6A60"/>
+  <text x="32" y="42" text-anchor="middle" font-family="serif" font-weight="700" font-size="36" fill="#F2F5F3">한</text>
+  <rect x="22" y="51" width="20" height="4" rx="2" fill="#EC8A74"/>
+</svg>

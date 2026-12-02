@@ -3,6 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="日本語話者のための韓国語入門。基本母音・子音・パッチムからTOPIK I文法20課、ミニ模試、単語帳1,600語、音声・復習機能まで。">
+<meta name="theme-color" content="#2C6A60">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ハングル→TOPIK">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ハングルからTOPIKまで｜日本語話者のための韓国語入門">
+<meta property="og:description" content="ハングル4ステップからTOPIK I文法20課・ミニ模試・単語帳まで、音声と復習で順番に学べます。">
+<meta property="og:url" content="https://renatusauctor.github.io/hangul-topik/">
+<meta property="og:image" content="https://renatusauctor.github.io/hangul-topik/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>한글에서 토픽까지</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -303,15 +317,7 @@ section.locked .quiz-jump{display:none}
 .sync{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55}
 .sync.ok{color:var(--celadon)}
 .sync.warn{color:var(--amber)}
-.linkbtn{background:none;border:0;padding:8px 0 0;color:var(--celadon);font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px}
-#restoreBox{margin-top:6px}
-#restoreBox label{font-size:13px}
-.idrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font-size:13px;color:var(--muted)}
-.idrow b,.idv{font-family:var(--f-mono);font-size:15px;color:var(--ink);letter-spacing:.02em}
 .report{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
-.idline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
-.idline .idv{font-size:20px}
-.smallnote{font-size:13px;color:var(--muted);margin-top:8px}
 .nc-text{font-weight:600;font-size:15px}
 .savest{font-size:15px;font-weight:600;margin:0}
 .savest.ok{color:var(--celadon)}
@@ -322,9 +328,42 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .tpanel h3{margin:0 0 6px}
 .tpanel h3 small{font-family:var(--f-body);font-size:13px;color:var(--muted);font-weight:400;margin-left:8px}
 .tnote{font-size:13px;color:var(--muted);margin-bottom:12px}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tbar input{flex:1 1 180px;max-width:260px;min-height:var(--tap);padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px}
+.tmsg{font-size:13px;color:var(--muted);margin-bottom:10px}
+.tmsg.warn{color:var(--amber)}
 .pbar{display:inline-flex;gap:3px;vertical-align:middle}
 .pbar i{width:14px;height:8px;border-radius:2px;background:var(--line)}
 .pbar i.on{background:var(--celadon)}
+/* rail theme toggle */
+.rail-inner{display:flex;align-items:center;gap:8px}
+.rail ol{flex:1;min-width:0;margin:0}
+.theme-btn{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:17px;line-height:1}
+@media (hover:hover){.theme-btn:hover{border-color:var(--celadon);color:var(--celadon)}}
+/* writing & typing practice */
+.practice{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ptabs{display:inline-flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:16px}
+.ptab{border:0;background:transparent;color:var(--muted);border-radius:999px;min-height:36px;padding:0 14px;font-size:14px;font-weight:500;cursor:pointer}
+.ptab.on{background:var(--ink);color:var(--paper)}
+.trace-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.trace-stage{display:flex;flex-direction:column;align-items:center;gap:8px}
+#traceCanvas{width:220px;height:220px;border:1px solid var(--line);border-radius:12px;background:var(--paper);touch-action:none;cursor:crosshair;display:block}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{min-width:42px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-family:var(--f-display);font-size:20px;cursor:pointer;padding:0 10px}
+.tchip.on{background:var(--celadon);border-color:var(--celadon);color:var(--paper)}
+.type-wrap{display:grid;gap:12px;max-width:34em}
+.type-word{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.type-word b{font-family:var(--f-display);font-size:36px;line-height:1.15}
+.type-word span{color:var(--muted);font-size:15px}
+.type-input{width:100%;font-family:var(--f-display);font-size:22px;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.type-fb{min-height:1.6em;font-size:14px;font-weight:600;color:var(--celadon)}
+.type-guide{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.type-guide summary{cursor:pointer;font-weight:500;color:var(--celadon)}
+.type-guide ul{margin:8px 0 0;padding-left:1.2em;display:grid;gap:4px}
+@media (max-width:720px){.trace-wrap{grid-template-columns:1fr}.trace-stage{justify-self:center}}
+/* mistake review */
+.quiz.mistakes{margin:0 0 22px;border-color:var(--cinnabar)}
+.quiz.mistakes .bar i{background:var(--cinnabar)}
 /* LINE */
 .line-fab{position:fixed;z-index:6;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:#06C755;color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .line-fab.unset{background:var(--surface);color:var(--muted);border:1px dashed var(--line);box-shadow:none;cursor:default}
@@ -384,7 +423,14 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div id="nickShow" hidden>
         <div class="hello"><span id="nickHello"></span><button class="btn ghost sm" id="nickChange" type="button">変更</button></div>
       </div>
-      <div class="tbadge" id="teacherBadge" hidden><span>先生モード中（全ステップ開放）</span><button class="btn ghost sm" id="teacherExit" type="button">生徒表示に戻す</button></div>
+      <div class="tbadge" id="teacherBadge" hidden>
+        <span>先生モード中（全ステップ開放）</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn ghost sm" id="teacherRosterJump" type="button">生徒一覧</button>
+          <a class="btn ghost sm" href="https://docs.google.com/spreadsheets/d/1H9Lsh-dC6Y4ieCIuzLHwX3ZFoBkvEJkNV3Alon1WzhQ/edit" target="_blank" rel="noopener">シートを開く</a>
+          <button class="btn ghost sm" id="teacherExit" type="button">生徒表示に戻す</button>
+        </div>
+      </div>
       <p class="sync" id="syncState">ニックネームを入れると、学習の記録がその名前で保存されます。</p>
     </div>
     <p class="tts-warn" id="ttsWarn" hidden>このブラウザでは韓国語の音声が使えないため、音が出ない場合があります。</p>
@@ -408,14 +454,17 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </div>
 
 <nav class="rail" aria-label="学習ステップ">
-  <ol class="wrap" id="rail">
-    <li><a href="#vowels"><span>1</span>母音</a></li>
-    <li><a href="#consonants"><span>2</span>子音</a></li>
-    <li><a href="#compound"><span>3</span>複合母音</a></li>
-    <li><a href="#batchim"><span>4</span>パッチム</a></li>
-    <li><a href="#grammar"><span>5</span>文法</a></li>
-    <li><a href="#topik"><span>6</span>単語帳</a></li>
-  </ol>
+  <div class="wrap rail-inner">
+    <ol id="rail">
+      <li><a href="#vowels"><span>1</span>母音</a></li>
+      <li><a href="#consonants"><span>2</span>子音</a></li>
+      <li><a href="#compound"><span>3</span>複合母音</a></li>
+      <li><a href="#batchim"><span>4</span>パッチム</a></li>
+      <li><a href="#grammar"><span>5</span>文法</a></li>
+      <li><a href="#topik"><span>6</span>単語帳</a></li>
+    </ol>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="ダーク・ライト表示を切り替え">☾</button>
+  </div>
 </nav>
 
 <main class="wrap">
@@ -525,9 +574,53 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div class="row">
         <button class="btn" id="cmpSay" type="button">音を聞く</button>
         <button class="btn ghost" id="cmpRand" type="button">ランダム</button>
+        <button class="btn ghost" id="cmpTrace" type="button">この文字を書く</button>
       </div>
     </div>
     <div class="out"><div class="syl" id="cmpOut">한</div><div class="code" id="cmpCode">U+D55C</div></div>
+  </div>
+
+  <h3>書いてみよう・打ってみよう</h3>
+  <div class="practice" id="practiceBox">
+    <div class="ptabs" role="tablist">
+      <button class="ptab on" id="tabTrace" type="button" role="tab" aria-selected="true">なぞり書き</button>
+      <button class="ptab" id="tabType" type="button" role="tab" aria-selected="false">キーボード入力</button>
+    </div>
+    <div id="paneTrace" class="trace-wrap">
+      <div class="trace-stage">
+        <canvas id="traceCanvas" width="220" height="220" aria-label="ハングルなぞり書きキャンバス"></canvas>
+        <div class="row" style="margin-top:4px">
+          <button class="btn ghost sm" id="trSay" type="button">音を聞く</button>
+          <button class="btn ghost sm" id="trClear" type="button">消す</button>
+          <button class="btn sm" id="trNext" type="button">次へ</button>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:10px">文字を選んで、指やマウスでなぞって練習できます。上の「組み立て」で作った文字も「この文字を書く」から練習できます。</p>
+        <div class="tchips" id="traceChips"></div>
+      </div>
+    </div>
+    <div id="paneType" class="type-wrap" hidden>
+      <div class="type-word">
+        <b id="tyTarget" lang="ko">아이</b>
+        <span id="tyMean">子ども</span>
+        <span class="badge ok" id="tyStreak">連続 0</span>
+      </div>
+      <input class="type-input" id="tyInput" lang="ko" placeholder="韓国語キーボードで入力…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="韓国語入力練習">
+      <div class="type-fb" id="tyFb"></div>
+      <div class="row" style="margin-top:0">
+        <button class="btn ghost sm" id="tySay" type="button">音を聞く</button>
+        <button class="btn sm" id="tyNext" type="button">次の単語</button>
+      </div>
+      <details class="type-guide">
+        <summary>韓国語キーボードの出し方（スマホ・PC）</summary>
+        <ul>
+          <li><b>iPhone / iPad：</b>設定 → 一般 → キーボード → キーボード → 新しいキーボードを追加 →「韓国語（標準）」</li>
+          <li><b>Android：</b>Gboard 設定 → 言語 → キーボードを追加 →「韓国語（2벌식）」</li>
+          <li><b>Windows / Mac：</b>言語設定から「韓国語（Microsoft IME / 2-Set Korean）」を追加</li>
+        </ul>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -541,6 +634,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     </div>
   </div>
   <div id="reviewSlot"></div>
+  <div id="mistakeSlot"></div>
   <div class="gprog"><span id="gprogText"></span><div class="bar"><i id="gprogBar"></i></div></div>
   <div id="gunits"></div>
 </section>
@@ -588,6 +682,17 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </section>
 </main>
 
+<section class="wrap tpanel" id="teacherPanel" hidden>
+  <h3>先生用ダッシュボード<small>生徒の進み具合</small></h3>
+  <p class="tnote">全ステップのロックが解除されています。Googleスプレッドシートを開くか、先生用キー（Apps Script の <code>TEACHER_KEY</code>）で一覧を読み込めます。</p>
+  <div class="tbar">
+    <input id="tKeyInput" type="password" placeholder="先生用キー（任意）" autocomplete="off" aria-label="先生用キー">
+    <button class="btn sm" id="tLoadBtn" type="button">一覧を読み込む</button>
+    <a class="btn ghost sm" href="https://docs.google.com/spreadsheets/d/1H9Lsh-dC6Y4ieCIuzLHwX3ZFoBkvEJkNV3Alon1WzhQ/edit" target="_blank" rel="noopener">Googleスプレッドシートを開く</a>
+  </div>
+  <p class="tmsg" id="tStatus"></p>
+  <div id="tTableWrap"></div>
+</section>
 
 <a class="line-fab" id="lineFab" target="_blank" rel="noopener" hidden>LINEで質問する</a>
 
@@ -598,6 +703,31 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 <script>
 document.documentElement.lang='ja';
+/* ---------- theme toggle ---------- */
+(function initTheme(){
+  let saved=''; try{ saved=localStorage.getItem('hangul-theme')||''; }catch(e){}
+  if(saved==='dark'||saved==='light') document.documentElement.dataset.theme=saved;
+  const btn=document.getElementById('themeToggle');
+  function isDarkNow(){
+    const dt=document.documentElement.dataset.theme;
+    if(dt==='dark') return true; if(dt==='light') return false;
+    return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncBtn(){
+    if(!btn) return;
+    const dk=isDarkNow();
+    btn.textContent=dk?'☀':'☾';
+    btn.title=dk?'ライト表示にする':'ダーク表示にする';
+  }
+  syncBtn();
+  if(btn) btn.onclick=()=>{
+    const next=isDarkNow()?'light':'dark';
+    document.documentElement.dataset.theme=next;
+    try{ localStorage.setItem('hangul-theme',next); }catch(e){}
+    syncBtn();
+    if(typeof drawTrace==='function') drawTrace();
+  };
+})();
 /* ---------- speech & static audio ---------- */
 const synth = window.speechSynthesis;
 let koVoices = [], koVoice = null, koMale = null, koFemale = null, voicesLoaded = false;
@@ -605,10 +735,23 @@ let audioMap = {};
 const audioEl = typeof Audio !== 'undefined' ? new Audio() : null;
 if (audioEl) audioEl.preload = 'none';
 let audioSeqId = 0;
+function mockAudioKeys(mockIdx){
+  const m=typeof MOCKS!=='undefined'?MOCKS[mockIdx]:null;
+  if(!m||!m.listen) return null;
+  const out=[];
+  m.q.forEach(([,body],qi)=>{ if(Array.isArray(body)) body.forEach((_,li)=>out.push('m'+mockIdx+'_'+qi+'_'+li)); });
+  return out;
+}
 function loadAudioManifest(){
   if (typeof fetch !== 'function' || location.protocol === 'file:') return;
   fetch('audio/manifest.json').then(r => r.ok ? r.json() : null).then(d => {
-    if (d && typeof d === 'object') audioMap = d;
+    if (d && typeof d === 'object') {
+      audioMap = d;
+      document.querySelectorAll('.mock-tts-note').forEach(el => {
+        const keys = mockAudioKeys(+el.dataset.mockIdx);
+        if (keys && canSpeak(keys)) el.hidden = true;
+      });
+    }
   }).catch(() => {});
 }
 function pickVoice(){
@@ -825,6 +968,109 @@ function compose(){ const c=+$('#selCho').value,j=+$('#selJung').value,k=+$('#se
 $('#cmpSay').onclick=()=>speak(compose());
 $('#cmpRand').onclick=()=>{ $('#selCho').value=Math.floor(Math.random()*19); $('#selJung').value=Math.floor(Math.random()*21); $('#selJong').value=Math.random()<.5?0:Math.floor(Math.random()*28); speak(compose()); };
 compose();
+
+/* ---------- writing & typing practice ---------- */
+let drawTrace=null, setTraceGlyph=null;
+(function initPractice(){
+  const TR_LIST=['가','나','다','라','마','바','사','아','자','한','글','물','밥','꽃','꿈'];
+  const TY_LIST=[
+    ['아이','子ども'],['우유','牛乳'],['가방','カバン'],['나무','木'],['사과','リンゴ'],
+    ['학교','学校'],['친구','友だち'],['커피','コーヒー'],['도서관','図書館'],['한국어','韓国語'],
+    ['안녕하세요','こんにちは'],['감사합니다','ありがとうございます'],['맛있어요','おいしいです'],
+    ['사랑해요','愛しています'],['잘 먹겠습니다','いただきます'],['죄송합니다','すみません'],
+    ['괜찮아요','大丈夫です'],['화장실','トイレ'],['지하철','地下鉄'],['내일 만나요','明日会いましょう']
+  ];
+  const tabTr=$('#tabTrace'), tabTy=$('#tabType'), paneTr=$('#paneTrace'), paneTy=$('#paneType');
+  tabTr.onclick=()=>{ tabTr.classList.add('on'); tabTy.classList.remove('on'); tabTr.setAttribute('aria-selected','true'); tabTy.setAttribute('aria-selected','false'); paneTr.hidden=false; paneTy.hidden=true; if(drawTrace) drawTrace(); };
+  tabTy.onclick=()=>{ tabTy.classList.add('on'); tabTr.classList.remove('on'); tabTy.setAttribute('aria-selected','true'); tabTr.setAttribute('aria-selected','false'); paneTy.hidden=false; paneTr.hidden=true; $('#tyInput').focus(); };
+
+  const cv=$('#traceCanvas'), ctx=cv.getContext('2d'), chips=$('#traceChips');
+  let curChar=TR_LIST[0], strokes=[], curStroke=null, drawing=false;
+  function sizeCanvas(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    if(cv.width!==220*dpr){ cv.width=220*dpr; cv.height=220*dpr; }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  drawTrace=function(){
+    sizeCanvas();
+    const cs=getComputedStyle(document.documentElement);
+    const ink=cs.getPropertyValue('--ink').trim()||'#17201E';
+    const line=cs.getPropertyValue('--line').trim()||'#D5DEDA';
+    const cel=cs.getPropertyValue('--celadon').trim()||'#2C6A60';
+    ctx.clearRect(0,0,220,220);
+    ctx.save();
+    ctx.strokeStyle=line; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(110,8); ctx.lineTo(110,212); ctx.moveTo(8,110); ctx.lineTo(212,110); ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.fillStyle=ink; ctx.globalAlpha=0.14;
+    ctx.font='700 142px "Gowun Batang","Noto Serif KR","Malgun Gothic",serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(curChar,110,116);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle=cel; ctx.lineWidth=8; ctx.lineCap='round'; ctx.lineJoin='round';
+    strokes.forEach(st=>{
+      if(st.length<1) return;
+      ctx.beginPath(); ctx.moveTo(st[0][0],st[0][1]);
+      for(let i=1;i<st.length;i++) ctx.lineTo(st[i][0],st[i][1]);
+      if(st.length===1) ctx.lineTo(st[0][0]+0.1,st[0][1]+0.1);
+      ctx.stroke();
+    });
+    ctx.restore();
+  };
+  setTraceGlyph=function(ch){
+    curChar=ch; strokes=[];
+    chips.querySelectorAll('.tchip').forEach(b=>b.classList.toggle('on',b.textContent===ch));
+    drawTrace();
+  };
+  TR_LIST.forEach(ch=>{
+    const b=h('button','tchip'+(ch===curChar?' on':''),ch); b.type='button'; b.lang='ko';
+    b.onclick=()=>{ setTraceGlyph(ch); speak(ch); };
+    chips.append(b);
+  });
+  function pt(e){ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*(220/r.width),(e.clientY-r.top)*(220/r.height)]; }
+  cv.addEventListener('pointerdown',e=>{ drawing=true; curStroke=[pt(e)]; strokes.push(curStroke); cv.setPointerCapture(e.pointerId); drawTrace(); });
+  cv.addEventListener('pointermove',e=>{ if(!drawing||!curStroke) return; curStroke.push(pt(e)); drawTrace(); });
+  cv.addEventListener('pointerup',()=>{ drawing=false; curStroke=null; });
+  cv.addEventListener('pointercancel',()=>{ drawing=false; curStroke=null; });
+  $('#trClear').onclick=()=>{ strokes=[]; drawTrace(); };
+  $('#trSay').onclick=()=>speak(curChar);
+  $('#trNext').onclick=()=>{ const idx=(TR_LIST.indexOf(curChar)+1)%TR_LIST.length; const nxt=TR_LIST[idx]; setTraceGlyph(nxt); speak(nxt); };
+  $('#cmpTrace').onclick=()=>{ const ch=compose(); tabTr.click(); setTraceGlyph(ch); speak(ch); $('#practiceBox').scrollIntoView({behavior:'smooth',block:'center'}); };
+  drawTrace();
+
+  let tyIdx=0, tyStreak=0, composing=false, tyTimer=null;
+  const tyIn=$('#tyInput'), tyFb=$('#tyFb');
+  function loadTy(idx){
+    clearTimeout(tyTimer); tyIdx=((idx%TY_LIST.length)+TY_LIST.length)%TY_LIST.length;
+    const [ko,jp]=TY_LIST[tyIdx];
+    $('#tyTarget').textContent=ko; $('#tyMean').textContent=jp;
+    tyIn.value=''; tyFb.textContent='';
+  }
+  function checkTy(){
+    if(composing) return;
+    const v=tyIn.value.trim(); const [ko]=TY_LIST[tyIdx];
+    if(!v){ tyFb.textContent=''; return; }
+    if(v===ko){
+      tyStreak++; $('#tyStreak').textContent='連続 '+tyStreak;
+      tyFb.textContent='✓ 正解！ '+ko;
+      speak(ko);
+      clearTimeout(tyTimer);
+      tyTimer=setTimeout(()=>loadTy(tyIdx+1),750);
+    }else if(ko.startsWith(v)){
+      tyFb.textContent='';
+    }else{
+      tyFb.textContent='ヒント：'+ko.slice(0,v.length);
+    }
+  }
+  tyIn.addEventListener('compositionstart',()=>{ composing=true; });
+  tyIn.addEventListener('compositionend',()=>{ composing=false; checkTy(); });
+  tyIn.addEventListener('input',checkTy);
+  $('#tySay').onclick=()=>speak(TY_LIST[tyIdx][0]);
+  $('#tyNext').onclick=()=>{ tyStreak=0; $('#tyStreak').textContent='連続 0'; loadTy(tyIdx+1); tyIn.focus(); };
+  loadTy(0);
+})();
 
 /* ---------- 5 TOPIK I vocabulary ----------
    format: 단어=意味  or  단어=意味=漢字  or  단어=*漢字 (意味と漢字が同じ) */
@@ -1311,8 +1557,9 @@ function genG(k){
                              : mc(w.m,w.k,src.map(x=>x.k),{sub:'韓国語でどう言う？'+tag,ck:true,after:w.k,explain:`${w.m} = ${w.k}`});
     q.wk=w.k; return q; }
   if(t==='ls'){ /* listening: half of the real exam */
-    if(Math.random()<.65){ const e=pick(u.ex); return mc('',e[1],u.ex.map(x=>x[1]),{sub:'音声を聞いて、意味を選んでください',say:e[0],script:e[0]}); }
-    const w=pick(u.words); const q=mc('',w.m,u.words.map(x=>x.m),{sub:'音声を聞いて、単語の意味を選んでください',say:w.k,script:w.k}); q.wk=w.k; return q; }
+    if(Math.random()<.65){ const e=pick(u.ex); if(canSpeak(e[0])) return mc('',e[1],u.ex.map(x=>x[1]),{sub:'音声を聞いて、意味を選んでください',say:e[0],script:e[0]}); }
+    else { const w=pick(u.words); if(canSpeak(w.k)){ const q=mc('',w.m,u.words.map(x=>x.m),{sub:'音声を聞いて、単語の意味を選んでください',say:w.k,script:w.k}); q.wk=w.k; return q; } }
+  }
   const e=pick(u.ex);
   return Math.random()<.5 ? mc(e[0],e[1],u.ex.map(x=>x[1]),{sub:'この文の意味は？',ps:true,after:e[0]})
                           : mc(e[1],e[0],u.ex.map(x=>x[0]),{sub:'この意味になる韓国語の文はどれ？',ck:true,cs:true,after:e[0]});
@@ -1328,6 +1575,7 @@ function buildMock(m,mockIdx){
     return {sub:QT[ty][1],inst:QT[ty][0],say:dlg?body:null,audioKeys:dlg?body.map((_,li)=>'m'+mockIdx+'_'+qi+'_'+li):null,script:dlg?body.map(([w,t])=>WHO[w]+'：'+t).join('\n'):null,pass:dlg?null:body,answer:c[a],choices:c,ck:true,cs:true,explain:x}; });
 }
 function passedSi(si){
+  if(si===-3) return false;
   if(si===-2) return [0,1,2,3].every(x=>!!prog.passed[x]);
   return isMock(si)?(prog.best[si]||0)>=MOCKS[si-M0].pass:!!prog.passed[si];
 }
@@ -1341,6 +1589,34 @@ function buildPlacement(){
     }
   });
   return qs;
+}
+
+/* ---------- mistake notebook (non-vocab wrong answers) ---------- */
+let mistakes={items:{},ts:0};
+function recordMistake(q){
+  if(!q||(!q.prompt&&!q.pass)||!q.answer||!Array.isArray(q.choices)||q.choices.length<2) return;
+  const id=((q.prompt||q.pass||'').slice(0,80)+'|'+q.answer).slice(0,120);
+  const item={id,sub:q.sub||'',answer:q.answer,choices:q.choices.slice(0,4),ts:Date.now()};
+  if(q.prompt) item.prompt=q.prompt;
+  if(q.hint) item.hint=q.hint;
+  if(q.pass) item.pass=q.pass;
+  if(q.inst) item.inst=q.inst;
+  if(q.explain) item.explain=q.explain;
+  if(q.after) item.after=q.after;
+  if(q.pk) item.pk=true;
+  if(q.ps) item.ps=true;
+  if(q.ck) item.ck=true;
+  if(q.cs) item.cs=true;
+  mistakes.items[id]=item;
+  const ks=Object.keys(mistakes.items);
+  if(ks.length>80){
+    ks.sort((a,b)=>(mistakes.items[b].ts||0)-(mistakes.items[a].ts||0)).slice(80).forEach(k=>delete mistakes.items[k]);
+  }
+  mistakes.ts=Date.now();
+  persist();
+}
+function buildMistakes(){
+  return shuffle(Object.values(mistakes.items)).slice(0,QN).map(it=>Object.assign({},it,{choices:shuffle(it.choices),mid:it.id}));
 }
 
 /* ---------- spaced review ----------
@@ -1381,6 +1657,7 @@ function buildReview(){
 }
 
 function info(si){
+  if(si===-3) return {title:'まちがえた問題の復習',id:'mistakes',next:null};
   if(si===-2) return {title:'ハングル確認テスト（飛び級）',id:'placement',next:G0};
   if(si===-1) return {title:'今日の復習',id:'review',next:null};
   if(isMock(si)) return {title:MOCKS[si-M0].t,id:'mk'+si,next:MOCKS[si-M0].listen?si+1:null};
@@ -1391,7 +1668,7 @@ function info(si){
 function isOpen(i){
   if(i===0||i===-2||teacherMode) return true;
   if(isMock(i)) return !!prog.passed[G0+(MOCKS[i-M0].lv===1?9:NG-1)];
-  if(i===-1||i===4||i===G0) return !!prog.passed[3];
+  if(i===-3||i===-1||i===4||i===G0) return !!prog.passed[3];
   return !!prog.passed[i-1];
 }
 function gPassed(){ let n=0; for(let k=0;k<NG;k++) if(prog.passed[G0+k]) n++; return n; }
@@ -1400,13 +1677,14 @@ function goTo(id){ const el=document.getElementById(id); if(el) el.scrollIntoVie
 function goStep(si){ if(isMock(si)) goTo('quiz-'+info(si).id); else if(si>=G0) openUnit(si-G0); else goTo(info(si).id); }
 
 function makeQuiz(si){
-  const inf=info(si); const mockIdx=isMock(si)?si-M0:-1; const mock=mockIdx>=0?MOCKS[mockIdx]:null; const review=si===-1; const placement=si===-2;
-  const gen=mock||review||placement?null:si>=G0?()=>genG(si-G0):GENS[si];
+  const inf=info(si); const mockIdx=isMock(si)?si-M0:-1; const mock=mockIdx>=0?MOCKS[mockIdx]:null;
+  const review=si===-1, placement=si===-2, mistakeMode=si===-3;
+  const gen=mock||review||placement||mistakeMode?null:si>=G0?()=>genG(si-G0):GENS[si];
   const PASSN=mock?mock.pass:PASS;
   const nextT=inf.next!=null?info(inf.next).title:null;
-  const qtitle=mock||review||placement?inf.title:inf.title+(si===4?' クイズ':'　確認クイズ');
-  const box=h('div','quiz'+(review?' review':placement?' placement':'')); box.id='quiz-'+inf.id; box.dataset.si=si;
-  let qs=[],i=0,score=0,wrong=[];
+  const qtitle=mock||review||placement||mistakeMode?inf.title:inf.title+(si===4?' クイズ':'　確認クイズ');
+  const box=h('div','quiz'+(review?' review':placement?' placement':mistakeMode?' mistakes':'')); box.id='quiz-'+inf.id; box.dataset.si=si;
+  let qs=[],i=0,score=0,wrong=[],cleared=0;
   const play=q=>Array.isArray(q.say)?speakDlg(q.say,q.audioKeys):speak(q.say);
   const label=q=>q.prompt||(q.pass?q.pass.replace(/\n/g,' ').slice(0,36)+'…':'音声：'+(q.script||q.say).replace(/\n/g,' '));
   function head(title){ const hd=h('div','qh'); hd.append(h('div','qt',title)); return hd; }
@@ -1419,6 +1697,17 @@ function makeQuiz(si){
       const rs=h('div','rstats'); [['今日の復習',s.due+' 語'],['学習中',s.learning+' 語'],['定着',s.solid+' 語'],['連続',s.streak+' 日']].forEach(([a,b])=>{ const sp=h('span',null,a+' '); sp.append(h('b',null,b)); rs.append(sp); }); box.append(rs);
       const b=h('button','btn',s.due?'復習を始める':'新しい単語を覚える'); b.type='button'; b.onclick=start; const row=h('div','row'); row.append(b); box.append(row); return;
     }
+    if(mistakeMode){
+      const cnt=Object.keys(mistakes.items).length;
+      box.append(h('p','qdesc','各ステップ・文法のクイズや読解模試で間違えた問題を自動でためています。正解するとリストから消えます。'));
+      const rs=h('div','rstats'); const sp=h('span',null,'弱点 '); sp.append(h('b',null,cnt+' 問')); rs.append(sp); box.append(rs);
+      if(cnt){
+        const b=h('button','btn',`復習を始める（${Math.min(QN,cnt)} 問）`); b.type='button'; b.onclick=start; const row=h('div','row'); row.append(b); box.append(row);
+      } else {
+        box.append(h('p','qdesc','いま復習する問題はありません。各課のクイズを進めると、間違えた問題がここに集まります。'));
+      }
+      return;
+    }
     if(placement){
       box.append(h('p','qdesc',`ハングル4ステップ（母音・子音・複合母音・パッチム）から${QN}問出ます。${PASS}問以上正解すると、ステップ1〜4をまとめて合格にして「第1課（文法）」と「単語帳」を開きます。`));
       const st=h('p','qbest');
@@ -1427,7 +1716,10 @@ function makeQuiz(si){
     }
     box.append(h('p','qdesc',mock?`${QN}問中${PASSN}問以上が合格ラインです。`+(mock.listen?'音声は何度でも聞けます（本番は1〜2回しか流れません）。':'本番では1問に1分半ほどしか使えません。時間も意識してみましょう。')
       :nextT?`${QN}問中${PASS}問以上正解で合格です。合格すると「${nextT}」が開きます。`:si===4?'単語帳の中からランダムに10問出ます。何度でも挑戦できます。':`${QN}問中${PASS}問以上正解で合格です。これが最後の課です。`));
-    if(mock&&mock.listen&&!canSpeak()) box.append(h('p','qdesc','※ この端末では韓国語の音声を再生できないため、会話文を文字で表示します。'));
+    if(mock&&mock.listen&&!canSpeak(mockAudioKeys(mockIdx))){
+      const mn=h('p','qdesc mock-tts-note','※ この端末では韓国語の音声を再生できないため、会話文を文字で表示します。');
+      mn.dataset.mockIdx=mockIdx; box.append(mn);
+    }
     const st=h('p','qbest'); const best=prog.best[si];
     if(passedSi(si)){ st.append(h('span','badge ok',mock?'合格ライン達成':'合格済み')); }
     st.append(document.createTextNode(best!=null?`ベストスコア ${best} / ${QN}`:'まだ挑戦していません'));
@@ -1438,11 +1730,12 @@ function makeQuiz(si){
     if(!nick){ askNick(); return; }
     if(mock) qs=buildMock(mock,mockIdx);
     else if(review) qs=buildReview();
+    else if(mistakeMode) qs=buildMistakes();
     else if(placement) qs=buildPlacement();
     else { qs=[]; const keys=new Set(); let g=0;
       while(qs.length<QN && g++<600){ const q=gen(); const key=q.prompt+'|'+q.answer+'|'+(q.say||''); if(keys.has(key)||q.choices.length<2) continue; keys.add(key); qs.push(q); } }
-    if(!qs.length){ box.textContent=''; box.append(head(qtitle),h('p','qdesc','いま出せる単語がありません。文法の課を進めると単語が増えます。')); return; }
-    i=0; score=0; wrong=[]; show(true); box.scrollIntoView({behavior:'smooth',block:'start'});
+    if(!qs.length){ box.textContent=''; box.append(head(qtitle),h('p','qdesc',mistakeMode?'復習する問題がありません。':'いま出せる単語がありません。文法の課を進めると単語が増えます。')); return; }
+    i=0; score=0; wrong=[]; cleared=0; show(true); box.scrollIntoView({behavior:'smooth',block:'start'});
   }
   function show(fromGesture){
     const q=qs[i]; box.textContent='';
@@ -1467,8 +1760,14 @@ function makeQuiz(si){
         const ok=c===q.answer;
         grid.querySelectorAll('button').forEach(x=>{ x.disabled=true; if(x.textContent===q.answer) x.classList.add('ok'); });
         fb.innerHTML='';
-        if(ok){ score++; fb.append(h('b','ok','正解！ ')); }
-        else { b.classList.add('ng'); wrong.push(q); fb.append(h('b','ng','不正解　')); fb.append(document.createTextNode('正解は '+q.answer+'　')); }
+        if(ok){
+          score++; fb.append(h('b','ok','正解！ '));
+          if(mistakeMode&&q.mid&&mistakes.items[q.mid]){ delete mistakes.items[q.mid]; mistakes.ts=Date.now(); cleared++; persist(); }
+        }
+        else {
+          b.classList.add('ng'); wrong.push(q); fb.append(h('b','ng','不正解　')); fb.append(document.createTextNode('正解は '+q.answer+'　'));
+          if(!review&&!mistakeMode&&!q.wk) recordMistake(q);
+        }
         if(q.script&&canSpeak(q.audioKeys||q.say)){ const sc=h('span','qscript',q.script); sc.lang='ko'; fb.append(sc); }
         if(q.explain) fb.append(h('span','ex',q.explain));
         if(q.wk){ srs(q.wk,ok,review&&q.full); if(review||!ok) persist(); }
@@ -1493,6 +1792,16 @@ function makeQuiz(si){
       wrongList();
       const row=h('div','row'); const again=h('button','btn',s.due?`もう1セット（復習 ${s.due} 語）`:'もう1セット（新しい単語）'); again.type='button'; again.onclick=start; row.append(again);
       const end=h('button','btn ghost','今日はここまで'); end.type='button'; end.onclick=intro; row.append(end); box.append(row); return;
+    }
+    if(mistakeMode){
+      const rem=Object.keys(mistakes.items).length;
+      box.textContent=''; box.append(head(inf.title+'　結果'));
+      const sc=h('div','result pass'); sc.append(h('div','score',`${score} / ${qs.length}`));
+      sc.append(h('p','rmsg',`${cleared}問を克服しました。${rem?`残り ${rem} 問あります。`:'弱点リストは空になりました！'}`)); box.append(sc);
+      wrongList();
+      const row=h('div','row');
+      if(rem){ const again=h('button','btn',`残りを復習（${Math.min(QN,rem)} 問）`); again.type='button'; again.onclick=start; row.append(again); }
+      const end=h('button','btn ghost','戻る'); end.type='button'; end.onclick=intro; row.append(end); box.append(row); return;
     }
     if(placement){
       const pass=score>=PASS; const wasPassed=passedSi(-2);
@@ -1593,6 +1902,7 @@ function updateUnits(){
 function openCurrent(){ if(!isOpen(G0)||gunits.querySelector('details[open]')) return; for(let k=0;k<NG;k++){ if(!prog.passed[G0+k]){ const d=document.getElementById('g'+(k+1)); if(!d.classList.contains('glocked')) d.open=true; return; } } }
 
 $('#reviewSlot').append(makeQuiz(-1));
+$('#mistakeSlot').append(makeQuiz(-3));
 $('#placementSlot').append(makeQuiz(-2));
 function openPlacementTest(){
   const sl=$('#placementSlot'); sl.hidden=false;
@@ -1631,6 +1941,7 @@ function applyLocks(){
   teacherBtn.hidden=!(isTeacher||teacherUi||teacherMode);
   teacherBtn.textContent=teacherMode?'先生用：ロックを元に戻す':'先生用：すべて開く';
   $('#teacherBadge').hidden=!teacherMode;
+  $('#teacherPanel').hidden=!teacherMode;
 }
 
 /* teacher / reset controls */
@@ -1644,6 +1955,49 @@ function toggleTeacherMode(force){
 }
 teacherBtn.onclick=()=>toggleTeacherMode();
 $('#teacherExit').onclick=()=>toggleTeacherMode(false);
+$('#teacherRosterJump').onclick=()=>goTo('teacherPanel');
+(function setupTeacherDashboard(){
+  const savedKey=lsGet('hangul-teacher-key')||'';
+  if(savedKey) $('#tKeyInput').value=savedKey;
+  async function loadRoster(){
+    const st=$('#tStatus'), wrap=$('#tTableWrap');
+    const key=$('#tKeyInput').value.trim();
+    if(key) lsSet('hangul-teacher-key',key);
+    st.className='tmsg'; st.textContent='読み込んでいます…'; wrap.textContent='';
+    if(!apiOn){ st.className='tmsg warn'; st.textContent='サーバーに接続されていません。上の「Googleスプレッドシートを開く」から確認できます。'; return; }
+    let r=null; try{ r=await apiGet({action:'roster',key}); }catch(e){}
+    if(!r){ st.className='tmsg warn'; st.textContent='読み込みに失敗しました。インターネット接続を確認してください。'; return; }
+    if(!r.ok){
+      st.className='tmsg warn';
+      st.textContent=r.error==='roster_not_configured'
+        ?'Apps Script のスクリプトプロパティに TEACHER_KEY を設定すると、ここで一覧を表示できます。上の「Googleスプレッドシートを開く」からいつでも確認できます。'
+        :r.error==='unauthorized'?'先生用キーが違います。':'読み込めませんでした（'+r.error+'）。';
+      return;
+    }
+    const rows=r.rows||[];
+    st.textContent=`${rows.length} 名の記録を表示中`;
+    if(!rows.length) return;
+    const tw=h('div','tbl-wrap'); const tb=h('table');
+    const thd=h('thead'); const hr=h('tr');
+    ['ニックネーム','ハングル(1〜4)','文法','単語','最終更新'].forEach(t=>hr.append(h('th',null,t)));
+    thd.append(hr);
+    const body=h('tbody');
+    rows.forEach(rw=>{
+      const tr=h('tr');
+      tr.append(td(null,rw.nick));
+      const pb=h('span','pbar');
+      [rw.s1,rw.s2,rw.s3,rw.s4].forEach(s=>{ const bar=h('i'); if(String(s).includes('✓')) bar.className='on'; pb.append(bar); });
+      tr.append(td(null,pb));
+      tr.append(td(null,rw.grammar||'0 課'));
+      tr.append(td(null,String(rw.knownCount||0)+' 語'));
+      tr.append(td(null,String(rw.updatedAt||'').slice(0,16)));
+      body.append(tr);
+    });
+    tb.append(thd,body); tw.append(tb); wrap.append(tw);
+  }
+  $('#tLoadBtn').onclick=loadRoster;
+  $('#tKeyInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); loadRoster(); } });
+})();
 (function setupTeacherGestures(){
   const sp=new URLSearchParams(location.search);
   const tp=sp.get('teacher');
@@ -1669,10 +2023,11 @@ resetBtn.onclick=async()=>{
     setTimeout(()=>{ armed=false; resetBtn.textContent=RESET_LABEL; },4000);
     return;
   }
-  prog=emptyProg(); known=new Set(); rev={w:{},day:0,streak:0,ts:Date.now()};
+  prog=emptyProg(); known=new Set(); rev={w:{},day:0,streak:0,ts:Date.now()}; mistakes={items:{},ts:Date.now()};
   lsSet('hangul-progress:'+nick,JSON.stringify(prog));
   lsSet('topik1-known:'+nick,JSON.stringify([]));
   lsSet('hangul-rev:'+nick,JSON.stringify(rev));
+  lsSet('hangul-mistakes:'+nick,JSON.stringify(mistakes));
   armed=false; resetBtn.textContent='リセットしました';
   refreshAll();
   if(apiOn){ await pushApi({reset:true}); }
@@ -1690,6 +2045,7 @@ function loadLocal(n){
   const p=parseJ(lsGet('hangul-progress:'+n),{}); prog={passed:p.passed||{},best:p.best||{}};
   known=new Set(parseJ(lsGet('topik1-known:'+n),[]));
   const r=parseJ(lsGet('hangul-rev:'+n),{}); rev={w:r.w||{},day:r.day||0,streak:r.streak||0,ts:r.ts||0};
+  const m=parseJ(lsGet('hangul-mistakes:'+n),{}); mistakes={items:m.items||{},ts:m.ts||0};
   pin=lsGet('hangul-pin:'+n)||'';
 }
 function persist(){
@@ -1697,6 +2053,7 @@ function persist(){
   lsSet('hangul-progress:'+nick,JSON.stringify(prog));
   lsSet('topik1-known:'+nick,JSON.stringify([...known]));
   lsSet('hangul-rev:'+nick,JSON.stringify(rev));
+  lsSet('hangul-mistakes:'+nick,JSON.stringify(mistakes));
   if(pin) lsSet('hangul-pin:'+nick,pin);
   updateNickUI(); schedulePush();
 }
@@ -1707,7 +2064,7 @@ let apiOn=false, pushT=null, savedOnce=false;
 async function apiGet(params){ const c=new AbortController(); const t=setTimeout(()=>c.abort(),10000); try{ const r=await fetch(API_URL+'?'+new URLSearchParams(params),{signal:c.signal}); return await r.json(); } finally{ clearTimeout(t); } }
 async function apiSave(extra){
   const c=new AbortController(); const t=setTimeout(()=>c.abort(),15000);
-  try{ const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'save',nick,pin,best:prog.best,passed:prog.passed,known:[...known],rev,units:NG},extra||{})),signal:c.signal}); return await r.json(); }
+  try{ const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'save',nick,pin,best:prog.best,passed:prog.passed,known:[...known],rev,mistakes,units:NG},extra||{})),signal:c.signal}); return await r.json(); }
   finally{ clearTimeout(t); }
 }
 function schedulePush(){ if(!apiOn||!nick) return; clearTimeout(pushT); pushT=setTimeout(()=>pushApi(),1200); }
@@ -1739,6 +2096,12 @@ function mergeData(d){ d=d||{};
     if(nDay>oDay) rev.streak=+dr.streak||0;
     else if(nDay===oDay) rev.streak=Math.max(rev.streak||0,+dr.streak||0);
     Object.keys(rev.w).forEach(k=>{ if(Array.isArray(rev.w[k])&&rev.w[k][0]>=4) known.add(k); });
+  }
+  const dm=d.mistakes;
+  if(dm&&typeof dm==='object'&&dm.items&&typeof dm.items==='object'){
+    if((+dm.ts||0)>=(+mistakes.ts||0)){
+      mistakes={items:Object.assign({},dm.items),ts:+dm.ts||mistakes.ts};
+    }
   }
 }
 function countHG(p){ let hN=0,gN=0; Object.keys(p||{}).forEach(k=>{ if(!p[k]) return; if(+k<4) hN++; else if(+k>=G0&&+k<G0+NG) gN++; }); return [hN,gN]; }
@@ -1854,6 +2217,7 @@ async function initStore(){
         lsSet('hangul-progress:'+nick,JSON.stringify(prog));
         lsSet('topik1-known:'+nick,JSON.stringify([...known]));
         lsSet('hangul-rev:'+nick,JSON.stringify(rev));
+        lsSet('hangul-mistakes:'+nick,JSON.stringify(mistakes));
         refreshAll();
       }
     }catch(e){}
