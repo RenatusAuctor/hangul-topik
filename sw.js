@@ -1,7 +1,8 @@
-const CACHE_NAME = 'hangul-topik-v2';
+const CACHE_NAME = 'hangul-topik-v3';
 const SHELL = [
   './',
   './index.html',
+  './topik2.html',
   './manifest.webmanifest',
   './favicon.svg',
   './apple-touch-icon.png',

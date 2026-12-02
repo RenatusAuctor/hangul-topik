@@ -18,7 +18,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "ハングルからTOPIKまで", "alternateName": "한글에서 토픽까지", "description": "日本語話者のための韓国語入門。基本母音・子音・パッチムからTOPIK I文法22課、ミニ模試、単語帳1,600語、音声・復習機能まで。", "url": "https://renatusauctor.github.io/hangul-topik/", "inLanguage": ["ja", "ko"], "isAccessibleForFree": true, "educationalLevel": "Beginner to TOPIK I (Level 1-2)", "teaches": ["ハングル", "韓国語発音", "TOPIK I 文法", "韓国語基礎語彙"], "provider": {"@type": "Organization", "name": "Renatus Auctor", "url": "https://renatusauctor.github.io/hangul-topik/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "ハングルからTOPIKまで", "alternateName": "한글에서 토픽까지", "description": "日本語話者のための韓国語入門。基本母音・子音・パッチムからTOPIK I文法22課、ミニ模試、単語帳1,600語、音声・復習機能まで。", "url": "https://renatusauctor.github.io/hangul-topik/", "inLanguage": ["ja", "ko"], "isAccessibleForFree": true, "educationalLevel": "Beginner to TOPIK II", "teaches": ["ハングル", "韓国語発音", "TOPIK I 文法", "韓国語基礎語彙"], "provider": {"@type": "Organization", "name": "Renatus Auctor", "url": "https://renatusauctor.github.io/hangul-topik/"}}</script>
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>한글에서 토픽까지</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -396,6 +396,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .pin-hint{font-size:12px;color:var(--muted);line-height:1.4}
 .tbadge{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--amber-soft);font-size:13px;font-weight:600;color:var(--amber)}
 .quiz .listen.pulse{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+.course-bar{display:inline-flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.course-pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:var(--muted)}
+.course-pill.on{background:var(--celadon);color:var(--paper)}
+.course-pill:not(.on):hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -404,6 +408,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="wrap hero">
   <div>
+    <nav class="course-bar" aria-label="コース切り替え">
+      <span class="course-pill on" aria-current="page">TOPIK I（1・2級）</span>
+      <a class="course-pill" href="topik2.html">TOPIK II（3〜6級）</a>
+    </nav>
     <div class="eyebrow">日本語話者のための韓国語入門</div>
     <h1>ハングルからTOPIKまで<small class="ko" lang="ko" translate="no">한글에서 토픽까지</small></h1>
     <p class="lede">基本母音10個と子音14個から始めて、複合母音・パッチムでハングルを読めるようにしてから、TOPIK I の文法を22課で順番に学びます。単語は各課の例文と「今日の復習」で覚え、ミニ模試と過去問で仕上げます。文字・例文・単語をタップすると音声が流れます。</p>
@@ -1988,7 +1996,8 @@ extraCard('kako','仕上げ','過去問で仕上げ','기출문제（公式サ�
     '間違えた問題は、知らなかった単語を単語帳で調べて「今日の復習」で覚え直します。聞き取りは、同じ音声をもう一度聞いて確認します。',
     '2級をねらう人は、3回分を解いて140点を安定して超えることを目安にしてください。']);
   const a=h('a','btn','公式サイトの過去問ページを開く'); a.href=KAKO_URL; a.target='_blank'; a.rel='noopener'; a.style.cssText='display:inline-flex;align-items:center;text-decoration:none';
-  const r=h('div','row'); r.append(a); b.append(r);
+  const t2=h('a','btn ghost','TOPIK II（3級〜）に進む →'); t2.href='topik2.html';
+  const r=h('div','row'); r.append(a,t2); b.append(r);
   b.append(h('p','qdesc','※ サイトは韓国語です。右上の言語メニューで English などに切り替えられます。'));
 });
 function openUnit(k){ const d=document.getElementById('g'+(k+1)); if(!d||d.classList.contains('glocked')) return; d.open=true; setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),80); }
