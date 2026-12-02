@@ -338,6 +338,18 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   .lock-panel{flex-direction:column;padding:18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* in-app banner, placement test, PIN, teacher badge */
+.inapp-warn{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:14px;line-height:1.55}
+.inapp-warn strong{color:var(--amber)}
+.inapp-warn .row{margin-top:10px}
+.skip-bar{background:var(--surface);border:1px dashed var(--celadon);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.skip-bar p{font-size:13px;color:var(--muted);margin-top:2px}
+.quiz.placement{margin:0 0 24px}
+.pin-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pin-row input{width:170px;font-size:15px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.pin-hint{font-size:12px;color:var(--muted);line-height:1.4}
+.tbadge{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--amber-soft);font-size:13px;font-weight:600;color:var(--amber)}
+.quiz .listen.pulse{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
 </style>
 </head>
 <body>
@@ -352,14 +364,27 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div id="nickForm">
         <label for="nick">ニックネームを入力してください</label>
         <div class="nick-row"><input id="nick" maxlength="20" placeholder="例：ゆうき" autocomplete="nickname" enterkeyhint="done"><button class="btn" id="nickSave" type="button">はじめる</button></div>
+        <div class="pin-row">
+          <input id="nickPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="パスコード4けた（任意）" autocomplete="off" aria-label="パスコード4けた（任意）">
+          <span class="pin-hint">他の人に上書きされないための番号（空欄でもOK）</span>
+        </div>
       </div>
       <div id="nickConfirm" hidden>
         <p id="nickConfirmText" class="nc-text"></p>
         <div class="row"><button class="btn" id="ncYes" type="button">はい、続きから</button><button class="btn ghost" id="ncNo" type="button">いいえ、別の名前にする</button></div>
       </div>
+      <div id="nickPinBox" hidden>
+        <p id="nickPinText" class="nc-text"></p>
+        <div class="nick-row">
+          <input id="nickPinCheck" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4けたの数字" autocomplete="off" aria-label="パスコード確認">
+          <button class="btn" id="nickPinSubmit" type="button">読み込む</button>
+        </div>
+        <div class="row"><button class="btn ghost sm" id="nickPinCancel" type="button">別の名前にする</button></div>
+      </div>
       <div id="nickShow" hidden>
         <div class="hello"><span id="nickHello"></span><button class="btn ghost sm" id="nickChange" type="button">変更</button></div>
       </div>
+      <div class="tbadge" id="teacherBadge" hidden><span>先生モード中（全ステップ開放）</span><button class="btn ghost sm" id="teacherExit" type="button">生徒表示に戻す</button></div>
       <p class="sync" id="syncState">ニックネームを入れると、学習の記録がその名前で保存されます。</p>
     </div>
     <p class="tts-warn" id="ttsWarn" hidden>このブラウザでは韓国語の音声が使えないため、音が出ない場合があります。</p>
@@ -371,6 +396,16 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <div class="eq">ㅎ(h) + ㅏ(a) + ㄴ(n) =<b>한</b></div>
   </div>
 </header>
+
+<div class="wrap" id="inappBanner" hidden>
+  <div class="inapp-warn">
+    <p><strong>音声が出ないとき：</strong>LINEなどのアプリ内ブラウザでは韓国語の音声が再生されないことがあります。<span id="inappHint">右下のメニューから Safari / Chrome で開くと安定します。</span></p>
+    <div class="row">
+      <a class="btn sm" id="inappOpenExt" hidden>Safari / Chrome で開く</a>
+      <button class="btn ghost sm" id="inappClose" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
 
 <nav class="rail" aria-label="学習ステップ">
   <ol class="wrap" id="rail">
@@ -394,6 +429,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <p>母音は天（·）・地（ㅡ）・人（ㅣ）の形から作られました。母音は単独では書けないので、音のない <b>ㅇ</b> を前につけて書きます。ㅏ → 아</p>
     </div>
   </div>
+  <div class="skip-bar" id="skipBanner">
+    <div><strong>すでにハングルが読める方へ</strong><p>10問の確認テストに合格すると、ステップ1〜4をスキップして文法から始められます。</p></div>
+    <button class="btn ghost sm" id="openPlacement" type="button">確認テストを受ける（10問）</button>
+  </div>
+  <div id="placementSlot" hidden></div>
   <div class="grid" id="vowelGrid"></div>
   <div class="notes">
     <div class="note jp-tip"><span class="lab">日本人の注意点</span><b>ㅓ と ㅗ</b> はどちらも日本語の「オ」に聞こえます。ㅓ は口を縦に大きく開け、ㅗ は唇を丸く突き出します。</div>
@@ -558,20 +598,151 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 <script>
 document.documentElement.lang='ja';
-/* ---------- speech ---------- */
+/* ---------- speech & static audio ---------- */
 const synth = window.speechSynthesis;
-let koVoice = null;
-function pickVoice(){ try{ const v=synth.getVoices(); koVoice=v.find(x=>/^ko/i.test(x.lang))||null; if(v.length && !koVoice) document.getElementById('ttsWarn').hidden=false; }catch(e){} }
-if(synth){ pickVoice(); synth.onvoiceschanged=pickVoice; } else { document.getElementById('ttsWarn').hidden=false; }
-function utter(t){ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=.85; if(koVoice) u.voice=koVoice; return u; }
-function speak(text, el){
-  if(!synth) return;
-  try{ synth.cancel(); const u=utter(text);
-    if(el){ el.classList.add('playing'); u.onend=u.onerror=()=>el.classList.remove('playing'); setTimeout(()=>el.classList.remove('playing'),2500); }
-    synth.speak(u); }catch(e){}
+let koVoices = [], koVoice = null, koMale = null, koFemale = null, voicesLoaded = false;
+let audioMap = {};
+const audioEl = typeof Audio !== 'undefined' ? new Audio() : null;
+if (audioEl) audioEl.preload = 'none';
+let audioSeqId = 0;
+function loadAudioManifest(){
+  if (typeof fetch !== 'function' || location.protocol === 'file:') return;
+  fetch('audio/manifest.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (d && typeof d === 'object') audioMap = d;
+  }).catch(() => {});
 }
-function speakDlg(lines){ if(!synth) return; try{ synth.cancel(); lines.forEach(([who,t])=>{ const u=utter(t); u.pitch=who==='남'?0.7:1.3; synth.speak(u); }); }catch(e){} }
-function speakSeq(a,b,el){ if(!synth) return; try{ synth.cancel(); if(el){ el.classList.add('playing'); setTimeout(()=>el.classList.remove('playing'),2500);} synth.speak(utter(a)); synth.speak(utter(b)); }catch(e){} }
+function pickVoice(){
+  try {
+    const v = synth.getVoices();
+    if (!v.length) return;
+    voicesLoaded = true;
+    koVoices = v.filter(x => /^ko/i.test(x.lang));
+    koVoice = koVoices[0] || null;
+    koMale = koVoices.find(x => /InJoon|Minsu|Hyunsu|BongJin|Kookmin|Male/i.test(x.name)) || null;
+    koFemale = koVoices.find(x => /SunHi|Yuna|Sora|Heami|JiMin|SeoHyeon|Female/i.test(x.name)) || null;
+    document.getElementById('ttsWarn').hidden = !!koVoice;
+  } catch (e) {}
+}
+if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; } else { document.getElementById('ttsWarn').hidden = false; }
+function utter(t, voice){
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'ko-KR'; u.rate = .85;
+  if (voice || koVoice) u.voice = voice || koVoice;
+  return u;
+}
+function stopAudio(){
+  audioSeqId++;
+  if (audioEl) { try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {} }
+  if (synth) { try { synth.cancel(); if (synth.paused) synth.resume(); } catch (e) {} }
+}
+function playFile(src, el, seqId){
+  if (!audioEl) return Promise.resolve('err');
+  return new Promise(resolve => {
+    let done = false;
+    const finish = status => {
+      if (done) return; done = true;
+      audioEl.onended = audioEl.onerror = null;
+      if (el) el.classList.remove('playing');
+      resolve(status);
+    };
+    if (el) el.classList.add('playing');
+    audioEl.onended = () => finish('ok');
+    audioEl.onerror = () => finish('err');
+    audioEl.src = src;
+    try {
+      const p = audioEl.play();
+      if (p && typeof p.then === 'function') {
+        p.catch(err => finish(err && err.name === 'NotAllowedError' ? 'blocked' : 'err'));
+      }
+    } catch (e) { finish('err'); }
+    setTimeout(() => { if (seqId !== audioSeqId) finish('cancel'); }, 15000);
+  });
+}
+async function playFilesSeq(srcs, el, gapMs){
+  const myId = audioSeqId;
+  for (let idx = 0; idx < srcs.length; idx++) {
+    if (myId !== audioSeqId) return true;
+    const res = await playFile(srcs[idx], el, myId);
+    if (res !== 'ok') return res;
+    if (idx < srcs.length - 1 && gapMs) {
+      await new Promise(r => setTimeout(r, gapMs));
+    }
+  }
+  return 'ok';
+}
+function speakTts(text, el){
+  if (!synth) return Promise.resolve(false);
+  try {
+    const u = utter(text);
+    if (el) {
+      el.classList.add('playing');
+      u.onend = u.onerror = () => el.classList.remove('playing');
+      setTimeout(() => el.classList.remove('playing'), Math.max(2500, text.length * 220));
+    }
+    synth.speak(u);
+    return Promise.resolve(true);
+  } catch (e) { return Promise.resolve(false); }
+}
+function speak(text, el){
+  stopAudio();
+  const myId = audioSeqId;
+  if (audioMap[text]) {
+    return playFile(audioMap[text], el, myId).then(res => {
+      if (res === 'ok' || res === 'cancel') return true;
+      if (res === 'blocked') return false;
+      return speakTts(text, el);
+    });
+  }
+  return speakTts(text, el);
+}
+function speakDlgTts(lines){
+  if (!synth) return Promise.resolve(false);
+  try {
+    const dual = koMale && koFemale && koMale !== koFemale;
+    lines.forEach(([who, t]) => {
+      const v = dual ? (who === '남' ? koMale : koFemale) : koVoice;
+      const u = utter(t, v);
+      if (!dual) u.pitch = who === '남' ? 0.86 : 1.12;
+      synth.speak(u);
+    });
+    return Promise.resolve(true);
+  } catch (e) { return Promise.resolve(false); }
+}
+function speakDlg(lines, audioKeys){
+  stopAudio();
+  if (Array.isArray(audioKeys) && audioKeys.length && audioKeys.every(k => audioMap[k])) {
+    return playFilesSeq(audioKeys.map(k => audioMap[k]), null, 380).then(res => {
+      if (res === 'ok' || res === 'cancel') return true;
+      if (res === 'blocked') return false;
+      return speakDlgTts(lines);
+    });
+  }
+  return speakDlgTts(lines);
+}
+function speakSeq(a, b, el){
+  stopAudio();
+  if (audioMap[a] && audioMap[b]) {
+    return playFilesSeq([audioMap[a], audioMap[b]], el, 240).then(res => {
+      if (res === 'ok' || res === 'cancel') return true;
+      if (res === 'blocked') return false;
+      return speakSeqTts(a, b, el);
+    });
+  }
+  return speakSeqTts(a, b, el);
+}
+function speakSeqTts(a, b, el){
+  if (!synth) return Promise.resolve(false);
+  try {
+    const u1 = utter(a), u2 = utter(b);
+    if (el) {
+      el.classList.add('playing');
+      u2.onend = u2.onerror = () => el.classList.remove('playing');
+      setTimeout(() => el.classList.remove('playing'), 3000);
+    }
+    synth.speak(u1); synth.speak(u2);
+    return Promise.resolve(true);
+  } catch (e) { return Promise.resolve(false); }
+}
 const $=s=>document.querySelector(s);
 const h=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
 function sayBtn(word,pron){ const b=h('button','say'); b.type='button'; b.lang='ko'; b.textContent=word; if(pron) b.append(h('small',null,'['+pron+']')); b.onclick=()=>speak(pron||word); return b; }
@@ -1062,7 +1233,11 @@ const rnd=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rnd(a.length)];
 const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const syl=(c,j,k)=>String.fromCharCode(0xAC00+(c*21+j)*28+k);
-const canSpeak=()=>!!(synth&&koVoice);
+function canSpeak(audioKeys){
+  if(typeof audioKeys==='string'&&audioMap[audioKeys]) return true;
+  if(Array.isArray(audioKeys)&&audioKeys.length&&audioKeys.every(k=>audioMap[k])) return true;
+  return !!(synth&&(koVoice||!voicesLoaded));
+}
 function mc(prompt,answer,pool,opts={}){ const ds=shuffle([...new Set(pool.filter(x=>x!==answer))]).slice(0,3); return Object.assign({prompt,answer,choices:shuffle([answer,...ds])},opts); }
 
 /* step 1: vowels */
@@ -1148,16 +1323,30 @@ function genG(k){
 const M0=60;
 const isMock=si=>si>=M0&&si<M0+MOCKS.length;
 const WHO={'남':'男性','여':'女性'};
-function buildMock(m){
-  return m.q.map(([ty,body,c,a,x])=>{ const dlg=Array.isArray(body);
-    return {sub:QT[ty][1],inst:QT[ty][0],say:dlg?body:null,script:dlg?body.map(([w,t])=>WHO[w]+'：'+t).join('\n'):null,pass:dlg?null:body,answer:c[a],choices:c,ck:true,cs:true,explain:x}; });
+function buildMock(m,mockIdx){
+  return m.q.map(([ty,body,c,a,x],qi)=>{ const dlg=Array.isArray(body);
+    return {sub:QT[ty][1],inst:QT[ty][0],say:dlg?body:null,audioKeys:dlg?body.map((_,li)=>'m'+mockIdx+'_'+qi+'_'+li):null,script:dlg?body.map(([w,t])=>WHO[w]+'：'+t).join('\n'):null,pass:dlg?null:body,answer:c[a],choices:c,ck:true,cs:true,explain:x}; });
 }
-function passedSi(si){ return isMock(si)?(prog.best[si]||0)>=MOCKS[si-M0].pass:!!prog.passed[si]; }
+function passedSi(si){
+  if(si===-2) return [0,1,2,3].every(x=>!!prog.passed[x]);
+  return isMock(si)?(prog.best[si]||0)>=MOCKS[si-M0].pass:!!prog.passed[si];
+}
+function buildPlacement(){
+  const picks=[gen1,gen1,gen2,gen2,gen3,gen3,gen4,gen4,gen4,gen4];
+  const qs=[], keys=new Set();
+  picks.forEach(fn=>{
+    for(let g=0;g<60;g++){
+      const q=fn(); const key=q.prompt+'|'+q.answer+'|'+(q.say||'');
+      if(!keys.has(key)&&q.choices.length>=2){ keys.add(key); qs.push(q); break; }
+    }
+  });
+  return qs;
+}
 
 /* ---------- spaced review ----------
    rev.w[word]=[box,dueDay]. A right answer moves the word up a box and pushes it further into the future;
-   a wrong answer (here or in a lesson quiz) brings it back today. Box 4+ counts as "覚えた". Kept on this device. */
-let rev={w:{},day:0,streak:0};
+   a wrong answer (here or in a lesson quiz) brings it back today. Box 4+ counts as "覚えた". Synced with server when online. */
+let rev={w:{},day:0,streak:0,ts:0};
 const GAP=[0,1,2,4,8,16];
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
 const HJ={}; WORDS.forEach(w=>{ if(w.hj&&!HJ[w.k]) HJ[w.k]=w.hj; });
@@ -1169,9 +1358,9 @@ function dueList(){ const t=today(); return Object.keys(rev.w).filter(k=>LEX.has
 function nextNew(n){ const out=[]; for(const k of ORDER){ if(out.length>=n) break; if(rev.w[k]||known.has(k)) continue; const e=LEX.get(k); if(e.u!=null&&!isOpen(G0+e.u)) continue; out.push(k); } return out; }
 function srs(k,ok,full){
   if(!LEX.has(k)) return; const t=today(), cur=rev.w[k];
-  if(!ok){ rev.w[k]=[0,t]; return; }
+  if(!ok){ rev.w[k]=[0,t]; rev.ts=Date.now(); return; }
   if(!full) return;
-  const b=Math.min(5,(cur?cur[0]:0)+1); rev.w[k]=[b,t+GAP[b]]; if(b>=4) known.add(k);
+  const b=Math.min(5,(cur?cur[0]:0)+1); rev.w[k]=[b,t+GAP[b]]; rev.ts=Date.now(); if(b>=4) known.add(k);
 }
 function revStats(){ const ks=Object.keys(rev.w); const t=today(); return {due:dueList().length,learning:ks.filter(k=>rev.w[k][0]<4).length,solid:ks.filter(k=>rev.w[k][0]>=4).length,streak:rev.day>=t-1?rev.streak:0}; }
 function wordQ(k,isNew,extra){
@@ -1192,6 +1381,7 @@ function buildReview(){
 }
 
 function info(si){
+  if(si===-2) return {title:'ハングル確認テスト（飛び級）',id:'placement',next:G0};
   if(si===-1) return {title:'今日の復習',id:'review',next:null};
   if(isMock(si)) return {title:MOCKS[si-M0].t,id:'mk'+si,next:MOCKS[si-M0].listen?si+1:null};
   if(si<4) return {title:`ステップ${si+1} ${STEP_NAMES[si]}`,id:STEPS[si],next:si<3?si+1:G0};
@@ -1199,7 +1389,7 @@ function info(si){
   const k=si-G0; return {title:`第${k+1}課 ${GRAMMAR[k].t}`,id:'g'+(k+1),next:k+1<NG?si+1:null};
 }
 function isOpen(i){
-  if(i===0||teacherMode) return true;
+  if(i===0||i===-2||teacherMode) return true;
   if(isMock(i)) return !!prog.passed[G0+(MOCKS[i-M0].lv===1?9:NG-1)];
   if(i===-1||i===4||i===G0) return !!prog.passed[3];
   return !!prog.passed[i-1];
@@ -1210,14 +1400,14 @@ function goTo(id){ const el=document.getElementById(id); if(el) el.scrollIntoVie
 function goStep(si){ if(isMock(si)) goTo('quiz-'+info(si).id); else if(si>=G0) openUnit(si-G0); else goTo(info(si).id); }
 
 function makeQuiz(si){
-  const inf=info(si); const mock=isMock(si)?MOCKS[si-M0]:null; const review=si===-1;
-  const gen=mock||review?null:si>=G0?()=>genG(si-G0):GENS[si];
+  const inf=info(si); const mockIdx=isMock(si)?si-M0:-1; const mock=mockIdx>=0?MOCKS[mockIdx]:null; const review=si===-1; const placement=si===-2;
+  const gen=mock||review||placement?null:si>=G0?()=>genG(si-G0):GENS[si];
   const PASSN=mock?mock.pass:PASS;
   const nextT=inf.next!=null?info(inf.next).title:null;
-  const qtitle=mock||review?inf.title:inf.title+(si===4?' クイズ':'　確認クイズ');
-  const box=h('div','quiz'+(review?' review':'')); box.id='quiz-'+inf.id; box.dataset.si=si;
+  const qtitle=mock||review||placement?inf.title:inf.title+(si===4?' クイズ':'　確認クイズ');
+  const box=h('div','quiz'+(review?' review':placement?' placement':'')); box.id='quiz-'+inf.id; box.dataset.si=si;
   let qs=[],i=0,score=0,wrong=[];
-  const play=q=>Array.isArray(q.say)?speakDlg(q.say):speak(q.say);
+  const play=q=>Array.isArray(q.say)?speakDlg(q.say,q.audioKeys):speak(q.say);
   const label=q=>q.prompt||(q.pass?q.pass.replace(/\n/g,' ').slice(0,36)+'…':'音声：'+(q.script||q.say).replace(/\n/g,' '));
   function head(title){ const hd=h('div','qh'); hd.append(h('div','qt',title)); return hd; }
   function intro(){
@@ -1228,6 +1418,12 @@ function makeQuiz(si){
       box.append(h('p','qdesc','習った単語を、忘れかけたころにもう一度出します。1セット10問。間違えた単語はすぐにまた出て、正解が続くと 1日後 → 2日後 → 4日後 → 8日後 と間隔が広がります。'));
       const rs=h('div','rstats'); [['今日の復習',s.due+' 語'],['学習中',s.learning+' 語'],['定着',s.solid+' 語'],['連続',s.streak+' 日']].forEach(([a,b])=>{ const sp=h('span',null,a+' '); sp.append(h('b',null,b)); rs.append(sp); }); box.append(rs);
       const b=h('button','btn',s.due?'復習を始める':'新しい単語を覚える'); b.type='button'; b.onclick=start; const row=h('div','row'); row.append(b); box.append(row); return;
+    }
+    if(placement){
+      box.append(h('p','qdesc',`ハングル4ステップ（母音・子音・複合母音・パッチム）から${QN}問出ます。${PASS}問以上正解すると、ステップ1〜4をまとめて合格にして「第1課（文法）」と「単語帳」を開きます。`));
+      const st=h('p','qbest');
+      if(passedSi(-2)){ st.append(h('span','badge ok','合格済み')); st.append(document.createTextNode('ステップ1〜4はすでに開いています')); box.append(st); }
+      const b=h('button','btn','確認テストを始める'); b.type='button'; b.onclick=start; const row=h('div','row'); row.append(b); box.append(row); return;
     }
     box.append(h('p','qdesc',mock?`${QN}問中${PASSN}問以上が合格ラインです。`+(mock.listen?'音声は何度でも聞けます（本番は1〜2回しか流れません）。':'本番では1問に1分半ほどしか使えません。時間も意識してみましょう。')
       :nextT?`${QN}問中${PASS}問以上正解で合格です。合格すると「${nextT}」が開きます。`:si===4?'単語帳の中からランダムに10問出ます。何度でも挑戦できます。':`${QN}問中${PASS}問以上正解で合格です。これが最後の課です。`));
@@ -1240,20 +1436,26 @@ function makeQuiz(si){
   }
   function start(){
     if(!nick){ askNick(); return; }
-    if(mock) qs=buildMock(mock);
+    if(mock) qs=buildMock(mock,mockIdx);
     else if(review) qs=buildReview();
+    else if(placement) qs=buildPlacement();
     else { qs=[]; const keys=new Set(); let g=0;
       while(qs.length<QN && g++<600){ const q=gen(); const key=q.prompt+'|'+q.answer+'|'+(q.say||''); if(keys.has(key)||q.choices.length<2) continue; keys.add(key); qs.push(q); } }
     if(!qs.length){ box.textContent=''; box.append(head(qtitle),h('p','qdesc','いま出せる単語がありません。文法の課を進めると単語が増えます。')); return; }
-    i=0; score=0; wrong=[]; show(); box.scrollIntoView({behavior:'smooth',block:'start'});
+    i=0; score=0; wrong=[]; show(true); box.scrollIntoView({behavior:'smooth',block:'start'});
   }
-  function show(){
+  function show(fromGesture){
     const q=qs[i]; box.textContent='';
     const hd=head(qtitle); hd.append(h('div','qmeta',`${i+1} / ${qs.length}　正解 ${score}`)); box.append(hd);
     const bar=h('div','bar'); const fill=h('i'); fill.style.width=(i/qs.length*100)+'%'; bar.append(fill); box.append(bar);
     if(q.inst){ const ins=h('div','qinst',q.inst); ins.lang='ko'; box.append(ins); }
     box.append(h('div','qsub',q.sub));
-    if(q.say&&canSpeak()){ const lb=h('button','btn ghost listen','▶ 音声を聞く'); lb.type='button'; lb.onclick=()=>play(q); box.append(lb); setTimeout(()=>play(q),250); }
+    if(q.say&&canSpeak(q.audioKeys||q.say)){
+      const lb=h('button','btn ghost listen','▶ 音声を聞く'); lb.type='button';
+      lb.onclick=()=>{ lb.classList.remove('pulse'); lb.textContent='▶ 音声を聞く'; return play(q); };
+      box.append(lb);
+      if(fromGesture){ const res=play(q); if(res&&typeof res.then==='function') res.then(ok=>{ if(ok===false){ lb.classList.add('pulse'); lb.textContent='▶ タップして音声を聞く'; } }); }
+    }
     else if(q.say||q.pass){ const p=h('div','qpass',q.pass||q.script||q.say); p.lang='ko'; box.append(p); }
     else { const p=h('div','qp'+(q.pk?' ko':q.ps?' kos':''),q.prompt); if(q.pk||q.ps) p.lang='ko'; box.append(p); }
     if(q.hint) box.append(h('div','qhint',q.hint));
@@ -1267,14 +1469,14 @@ function makeQuiz(si){
         fb.innerHTML='';
         if(ok){ score++; fb.append(h('b','ok','正解！ ')); }
         else { b.classList.add('ng'); wrong.push(q); fb.append(h('b','ng','不正解　')); fb.append(document.createTextNode('正解は '+q.answer+'　')); }
-        if(q.script&&canSpeak()){ const sc=h('span','qscript',q.script); sc.lang='ko'; fb.append(sc); }
+        if(q.script&&canSpeak(q.audioKeys||q.say)){ const sc=h('span','qscript',q.script); sc.lang='ko'; fb.append(sc); }
         if(q.explain) fb.append(h('span','ex',q.explain));
         if(q.wk){ srs(q.wk,ok,review&&q.full); if(review||!ok) persist(); }
         if(q.after) speak(q.after);
         box.querySelector('.qmeta').textContent=`${i+1} / ${qs.length}　正解 ${score}`;
         next.hidden=false; next.focus({preventScroll:true});
       }; grid.append(b); });
-    next.onclick=()=>{ i++; if(i<qs.length) show(); else finish(); };
+    next.onclick=()=>{ i++; if(i<qs.length) show(true); else finish(); };
     box.append(grid,fb); const row=h('div','row'); row.append(next); box.append(row);
   }
   function wrongList(){
@@ -1283,7 +1485,7 @@ function makeQuiz(si){
   }
   function finish(){
     if(review){
-      const t=today(); if(rev.day!==t){ rev.streak=rev.day===t-1?rev.streak+1:1; rev.day=t; } persist();
+      const t=today(); if(rev.day!==t){ rev.streak=rev.day===t-1?rev.streak+1:1; rev.day=t; } rev.ts=Date.now(); persist();
       box.textContent=''; box.append(head('今日の復習　結果'));
       const sc=h('div','result pass'); sc.append(h('div','score',`${score} / ${qs.length}`));
       const s=revStats();
@@ -1291,6 +1493,21 @@ function makeQuiz(si){
       wrongList();
       const row=h('div','row'); const again=h('button','btn',s.due?`もう1セット（復習 ${s.due} 語）`:'もう1セット（新しい単語）'); again.type='button'; again.onclick=start; row.append(again);
       const end=h('button','btn ghost','今日はここまで'); end.type='button'; end.onclick=intro; row.append(end); box.append(row); return;
+    }
+    if(placement){
+      const pass=score>=PASS; const wasPassed=passedSi(-2);
+      if(pass){ for(let k=0;k<4;k++){ prog.passed[k]=true; prog.best[k]=Math.max(prog.best[k]||0,score); } }
+      saveProg(); applyLocks();
+      box.textContent=''; box.append(head(inf.title+'　結果'));
+      const sc=h('div','result'+(pass?' pass':' fail')); sc.append(h('div','score',`${score} / ${qs.length}`));
+      const msg=pass?(wasPassed?'合格です！ハングルはしっかり身についています。':'合格です！ステップ1〜4をクリアしました。「第1課」と「単語帳」が開きました。'):`合格まであと${PASS-score}問です。苦手なステップを復習してから再挑戦しましょう。`;
+      sc.append(h('p','rmsg',msg)); box.append(sc);
+      wrongList();
+      box.append(reportBlock(3,score,pass,'ハングル確認テスト（飛び級）'));
+      const row=h('div','row');
+      if(pass){ const nb=h('button','btn','第1課（文法）へ進む'); nb.type='button'; nb.onclick=()=>goStep(G0); row.append(nb); }
+      const again=h('button','btn ghost','もう一度挑戦'); again.type='button'; again.onclick=start; row.append(again);
+      box.append(row); return;
     }
     const pass=score>=PASSN; const wasPassed=passedSi(si);
     prog.best[si]=Math.max(prog.best[si]||0,score); if(pass&&!mock) prog.passed[si]=true; saveProg(); applyLocks();
@@ -1376,6 +1593,12 @@ function updateUnits(){
 function openCurrent(){ if(!isOpen(G0)||gunits.querySelector('details[open]')) return; for(let k=0;k<NG;k++){ if(!prog.passed[G0+k]){ const d=document.getElementById('g'+(k+1)); if(!d.classList.contains('glocked')) d.open=true; return; } } }
 
 $('#reviewSlot').append(makeQuiz(-1));
+$('#placementSlot').append(makeQuiz(-2));
+function openPlacementTest(){
+  const sl=$('#placementSlot'); sl.hidden=false;
+  goTo('quiz-placement');
+}
+$('#openPlacement').onclick=openPlacementTest;
 
 /* wrap each section: body + lock panel (+ quiz) */
 const SECS=[['vowels',0,null],['consonants',1,0],['compound',2,1],['batchim',3,2],['grammar',null,3],['topik',4,3]]; /* id, own quiz index, prerequisite index */
@@ -1388,8 +1611,9 @@ SECS.forEach(([id,si,pre])=>{
     const lp=h('div','lock-panel'); const ic=h('div','lock-ic'); ic.innerHTML=LOCK_SVG.replace(/width="11" height="11"/,'width="26" height="26"');
     const tx=h('div'); tx.append(h('p','lt','ここはまだ開いていません'));
     tx.append(h('p',null,`「${info(pre).title}」の確認クイズで${QN}問中${PASS}問以上正解すると開きます。`));
-    const b=h('button','btn',`ステップ${pre+1}のクイズへ`); b.type='button'; b.onclick=()=>goTo('quiz-'+info(pre).id); const r=h('div','row'); r.append(b); tx.append(r);
-    lp.append(ic,tx); sec.append(lp);
+    const b=h('button','btn',`ステップ${pre+1}のクイズへ`); b.type='button'; b.onclick=()=>goTo('quiz-'+info(pre).id); const r=h('div','row'); r.append(b);
+    if(pre===3){ const sb=h('button','btn ghost','すでにハングルが読める方（確認テスト）'); sb.type='button'; sb.onclick=openPlacementTest; r.append(sb); }
+    tx.append(r); lp.append(ic,tx); sec.append(lp);
   }
 });
 
@@ -1401,17 +1625,58 @@ function applyLocks(){
     a.classList.toggle('locked',!open); a.classList.toggle('done',done);
     if(done) sp.textContent='✓'; else if(!open) sp.innerHTML=LOCK_SVG; else sp.textContent=r+1;
   });
+  const hangulDone=[0,1,2,3].every(x=>!!prog.passed[x]);
+  $('#skipBanner').hidden=hangulDone;
   updateUnits();
+  teacherBtn.hidden=!(isTeacher||teacherUi||teacherMode);
   teacherBtn.textContent=teacherMode?'先生用：ロックを元に戻す':'先生用：すべて開く';
+  $('#teacherBadge').hidden=!teacherMode;
 }
 
 /* teacher / reset controls */
 const ctl=h('div','ctl'); const teacherBtn=h('button','btn ghost sm'); teacherBtn.type='button'; teacherBtn.hidden=true;
-teacherBtn.onclick=()=>{ teacherMode=!teacherMode; lsSet('hangul-teacher',teacherMode?'1':'0'); applyLocks(); };
-const RESET_LABEL='この端末の記録をリセット';
+function toggleTeacherMode(force){
+  teacherMode=typeof force==='boolean'?force:!teacherMode;
+  teacherUi=true;
+  lsSet('hangul-teacher',teacherMode?'1':'0');
+  lsSet('hangul-teacher-ui','1');
+  applyLocks();
+}
+teacherBtn.onclick=()=>toggleTeacherMode();
+$('#teacherExit').onclick=()=>toggleTeacherMode(false);
+(function setupTeacherGestures(){
+  const sp=new URLSearchParams(location.search);
+  const tp=sp.get('teacher');
+  if(tp==='1'){ teacherMode=true; teacherUi=true; lsSet('hangul-teacher','1'); lsSet('hangul-teacher-ui','1'); }
+  else if(tp==='0'){ teacherMode=false; teacherUi=false; lsSet('hangul-teacher','0'); lsSet('hangul-teacher-ui','0'); }
+  const ey=document.querySelector('.eyebrow');
+  if(ey){
+    let taps=0, timer=null;
+    ey.addEventListener('click',()=>{
+      taps++; clearTimeout(timer);
+      timer=setTimeout(()=>{ taps=0; },2500);
+      if(taps>=5){ taps=0; toggleTeacherMode(); }
+    });
+  }
+})();
+const RESET_LABEL='記録をリセット';
 const resetBtn=h('button','btn ghost sm',RESET_LABEL); resetBtn.type='button'; let armed=false;
-resetBtn.onclick=()=>{ if(!nick) return; if(!armed){ armed=true; resetBtn.textContent=`「${nick}」の記録を消しますか？もう一度押してください`; setTimeout(()=>{ armed=false; resetBtn.textContent=RESET_LABEL; },4000); return; }
-  prog=emptyProg(); known=new Set(); rev={w:{},day:0,streak:0}; saveProg(); armed=false; resetBtn.textContent='リセットしました'; refreshAll(); };
+resetBtn.onclick=async()=>{
+  if(!nick) return;
+  if(!armed){
+    armed=true;
+    resetBtn.textContent=`「${nick}」の記録をすべて消しますか？もう一度押してください`;
+    setTimeout(()=>{ armed=false; resetBtn.textContent=RESET_LABEL; },4000);
+    return;
+  }
+  prog=emptyProg(); known=new Set(); rev={w:{},day:0,streak:0,ts:Date.now()};
+  lsSet('hangul-progress:'+nick,JSON.stringify(prog));
+  lsSet('topik1-known:'+nick,JSON.stringify([]));
+  lsSet('hangul-rev:'+nick,JSON.stringify(rev));
+  armed=false; resetBtn.textContent='リセットしました';
+  refreshAll();
+  if(apiOn){ await pushApi({reset:true}); }
+};
 ctl.append(teacherBtn,resetBtn); document.querySelector('footer').append(ctl);
 
 /* ---------- nickname & saving ---------- */
@@ -1419,10 +1684,22 @@ function emptyProg(){ return {passed:{},best:{}}; }
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function parseJ(s,d){ try{ return s?JSON.parse(s):d; }catch(e){ return d; } }
-let nick='', teacherMode=lsGet('hangul-teacher')==='1', isTeacher=false;
+let nick='', pin='', teacherMode=lsGet('hangul-teacher')==='1', teacherUi=lsGet('hangul-teacher-ui')==='1', isTeacher=false;
 
-function loadLocal(n){ const p=parseJ(lsGet('hangul-progress:'+n),{}); prog={passed:p.passed||{},best:p.best||{}}; known=new Set(parseJ(lsGet('topik1-known:'+n),[])); const r=parseJ(lsGet('hangul-rev:'+n),{}); rev={w:r.w||{},day:r.day||0,streak:r.streak||0}; }
-function persist(){ if(!nick) return; lsSet('hangul-progress:'+nick,JSON.stringify(prog)); lsSet('topik1-known:'+nick,JSON.stringify([...known])); lsSet('hangul-rev:'+nick,JSON.stringify(rev)); updateNickUI(); schedulePush(); }
+function loadLocal(n){
+  const p=parseJ(lsGet('hangul-progress:'+n),{}); prog={passed:p.passed||{},best:p.best||{}};
+  known=new Set(parseJ(lsGet('topik1-known:'+n),[]));
+  const r=parseJ(lsGet('hangul-rev:'+n),{}); rev={w:r.w||{},day:r.day||0,streak:r.streak||0,ts:r.ts||0};
+  pin=lsGet('hangul-pin:'+n)||'';
+}
+function persist(){
+  if(!nick) return;
+  lsSet('hangul-progress:'+nick,JSON.stringify(prog));
+  lsSet('topik1-known:'+nick,JSON.stringify([...known]));
+  lsSet('hangul-rev:'+nick,JSON.stringify(rev));
+  if(pin) lsSet('hangul-pin:'+nick,pin);
+  updateNickUI(); schedulePush();
+}
 
 /* server save/load (Google Apps Script). Works on the GitHub site; claude.ai blocks outside requests, so there the record stays on the device. */
 const API_URL='https://script.google.com/macros/s/AKfycbwdfIFYJmP8s0oLIMpJgS_Yqj6xfXLIJvt0-M0QIqz02f62ryWROU9_xiLDXyRIOoqX1w/exec';
@@ -1430,28 +1707,48 @@ let apiOn=false, pushT=null, savedOnce=false;
 async function apiGet(params){ const c=new AbortController(); const t=setTimeout(()=>c.abort(),10000); try{ const r=await fetch(API_URL+'?'+new URLSearchParams(params),{signal:c.signal}); return await r.json(); } finally{ clearTimeout(t); } }
 async function apiSave(extra){
   const c=new AbortController(); const t=setTimeout(()=>c.abort(),15000);
-  try{ const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'save',nick,best:prog.best,passed:prog.passed,known:[...known],units:NG},extra||{})),signal:c.signal}); return await r.json(); }
+  try{ const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'save',nick,pin,best:prog.best,passed:prog.passed,known:[...known],rev,units:NG},extra||{})),signal:c.signal}); return await r.json(); }
   finally{ clearTimeout(t); }
 }
 function schedulePush(){ if(!apiOn||!nick) return; clearTimeout(pushT); pushT=setTimeout(()=>pushApi(),1200); }
 async function pushApi(extra){
   if(!apiOn||!nick) return false; clearTimeout(pushT);
   setSync('保存しています…');
-  try{ const r=await apiSave(extra); if(!r||!r.ok) throw new Error('save'); savedOnce=true; setSync(); return true; }
+  try{
+    const r=await apiSave(extra);
+    if(r&&r.error==='wrong_pin'){ setSync('パスコードが一致しないため保存できませんでした。「変更」から正しいパスコードを入れ直してください。','warn'); return false; }
+    if(!r||!r.ok) throw new Error('save');
+    savedOnce=true; setSync(); return true;
+  }
   catch(e){ setSync('サーバーに保存できませんでした。インターネット接続を確認してください。記録はこの端末に残っています。','warn'); return false; }
 }
 function mergeData(d){ d=d||{};
   Object.keys(d.passed||{}).forEach(k=>{ if(d.passed[k]) prog.passed[k]=true; });
   Object.keys(d.best||{}).forEach(k=>{ prog.best[k]=Math.max(prog.best[k]||0,+d.best[k]||0); });
-  (Array.isArray(d.known)?d.known:[]).forEach(w=>known.add(String(w))); }
+  (Array.isArray(d.known)?d.known:[]).forEach(w=>known.add(String(w)));
+  const dr=d.rev;
+  if(dr&&typeof dr==='object'&&dr.w&&typeof dr.w==='object'){
+    if((+dr.ts||0)>=(+rev.ts||0)){
+      rev.w=Object.assign({},rev.w,dr.w);
+      rev.ts=+dr.ts||rev.ts;
+    }else{
+      rev.w=Object.assign({},dr.w,rev.w);
+    }
+    const oDay=rev.day||0, nDay=+dr.day||0;
+    rev.day=Math.max(oDay,nDay);
+    if(nDay>oDay) rev.streak=+dr.streak||0;
+    else if(nDay===oDay) rev.streak=Math.max(rev.streak||0,+dr.streak||0);
+    Object.keys(rev.w).forEach(k=>{ if(Array.isArray(rev.w[k])&&rev.w[k][0]>=4) known.add(k); });
+  }
+}
 function countHG(p){ let hN=0,gN=0; Object.keys(p||{}).forEach(k=>{ if(!p[k]) return; if(+k<4) hN++; else if(+k>=G0&&+k<G0+NG) gN++; }); return [hN,gN]; }
 
-function reportBlock(si,score,pass){
+function reportBlock(si,score,pass,customLabel){
   if(!pass) return h('span');
   const wrap=h('div','report'); const st=h('p','savest'); wrap.append(st);
   if(!apiOn){ st.textContent='記録はこの端末に保存されました。'; return wrap; }
   st.textContent='記録を保存しています…';
-  pushApi({step:si,score,label:info(si).title}).then(ok=>{ st.className='savest '+(ok?'ok':'warn'); st.textContent=ok?'✓ 記録を保存しました。別の端末でも同じニックネームで続きから始められます。':'記録を保存できませんでした。インターネット接続を確認してください（この端末には残っています）。'; });
+  pushApi({step:si,score,label:customLabel||info(si).title}).then(ok=>{ st.className='savest '+(ok?'ok':'warn'); st.textContent=ok?'✓ 記録を保存しました。別の端末でも同じニックネームで続きから始められます。':'記録を保存できませんでした。インターネット接続を確認してください（この端末には残っています）。'; });
   return wrap;
 }
 function setSync(msg,cls){
@@ -1463,54 +1760,107 @@ function setSync(msg,cls){
   el.textContent=nick?'記録はこの端末（ブラウザ）に保存されています。':'ニックネームを入れると、学習の記録がその名前で保存されます。';
 }
 function updateNickUI(){
-  $('#nickForm').hidden=!!nick; $('#nickShow').hidden=!nick; $('#nickConfirm').hidden=true;
+  $('#nickForm').hidden=!!nick; $('#nickShow').hidden=!nick; $('#nickConfirm').hidden=true; $('#nickPinBox').hidden=true;
   if(nick){ const [hN,gN]=countHG(prog.passed); $('#nickHello').textContent=`${nick} さん　ハングル ${hN}/4・文法 ${gN}/${NG}`; }
 }
 function refreshAll(){ document.querySelectorAll('.quiz').forEach(q=>q.replaceWith(makeQuiz(+q.dataset.si))); applyLocks(); openCurrent(); limit=120; render(); nextFlash(); updateNickUI(); setSync(); }
-function setNick(n){
+function setNick(n,newPin){
   n=(n||'').trim().slice(0,20); if(!n) return false;
-  nick=n; lsSet('hangul-nick',n); loadLocal(n); refreshAll(); return true;
+  nick=n; lsSet('hangul-nick',n); loadLocal(n);
+  if(newPin){ pin=newPin; lsSet('hangul-pin:'+n,pin); }
+  refreshAll(); return true;
 }
-function askNick(){ const l=$('#learner'); l.scrollIntoView({behavior:'smooth',block:'center'}); $('#nickForm').hidden=false; $('#nickShow').hidden=true; setTimeout(()=>$('#nick').focus({preventScroll:true}),400); l.classList.add('attn'); setTimeout(()=>l.classList.remove('attn'),1600); }
+function askNick(){ const l=$('#learner'); l.scrollIntoView({behavior:'smooth',block:'center'}); $('#nickForm').hidden=false; $('#nickShow').hidden=true; $('#nickConfirm').hidden=true; $('#nickPinBox').hidden=true; setTimeout(()=>$('#nick').focus({preventScroll:true}),400); l.classList.add('attn'); setTimeout(()=>l.classList.remove('attn'),1600); }
+function showPinBox(targetNick,isError){
+  $('#nickForm').hidden=true; $('#nickConfirm').hidden=true; $('#nickPinBox').hidden=false;
+  $('#nickPinCheck').value='';
+  $('#nickPinText').textContent=isError?`パスコードが違います。もう一度入力するか、別の名前を使ってください。`:`「${targetNick}」さんの記録はパスコードで保護されています。4けたの数字を入れてください。`;
+  setSync('');
+  setTimeout(()=>$('#nickPinCheck').focus({preventScroll:true}),100);
+  $('#nickPinSubmit').onclick=async()=>{
+    const ep=$('#nickPinCheck').value.replace(/\D/g,'').slice(0,4);
+    if(ep.length<4){ $('#nickPinCheck').focus(); setSync('4けたの数字を入力してください。','warn'); return; }
+    const b=$('#nickPinSubmit'); b.disabled=true; setSync('確認しています…');
+    let res=null; try{ res=await apiGet({action:'load',nick:targetNick,pin:ep}); }catch(e){}
+    b.disabled=false;
+    if(!res){ setSync('サーバーに接続できませんでした。インターネット接続を確認してください。','warn'); return; }
+    if(res.error==='wrong_pin'||res.locked){ showPinBox(res.nick||targetNick,true); return; }
+    if(res.ok&&res.exists){ setNick(res.nick,ep); mergeData(res.data); persist(); refreshAll(); setSync('✓ 記録を読み込みました。続きから始めましょう。','ok'); }
+  };
+  $('#nickPinCancel').onclick=()=>{ $('#nickPinBox').hidden=true; $('#nickForm').hidden=false; $('#nick').value=''; $('#nickPin').value=''; $('#nick').focus(); setSync('別のニックネームを入力してください（例：ゆうき2）。','warn'); };
+}
+$('#nickPinCheck').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#nickPinSubmit').click(); } });
 $('#nickSave').onclick=async()=>{
   const n=$('#nick').value.trim().slice(0,20); if(!n){ $('#nick').focus(); return; }
-  if(!apiOn){ setNick(n); return; }
+  const rawPin=$('#nickPin').value.replace(/\D/g,'').slice(0,4);
+  if(rawPin.length>0&&rawPin.length<4){ setSync('パスコードは数字4けたで入力してください（空欄でも使えます）。','warn'); $('#nickPin').focus(); return; }
+  const tryPin=rawPin||lsGet('hangul-pin:'+n)||'';
+  if(!apiOn){ setNick(n,rawPin); return; }
   const btn=$('#nickSave'); btn.disabled=true; setSync('確認しています…');
-  let r=null; try{ r=await apiGet({action:'load',nick:n}); }catch(e){}
+  let r=null; try{ r=await apiGet(tryPin?{action:'load',nick:n,pin:tryPin}:{action:'load',nick:n}); }catch(e){}
   btn.disabled=false;
+  if(r&&r.locked){ showPinBox(r.nick||n,r.error==='wrong_pin'); return; }
   if(r&&r.ok&&r.exists){
-    if(lsGet('hangul-progress:'+n)!=null){ setNick(n); mergeData(r.data); persist(); refreshAll(); return; } /* same person, same device */
-    showConfirm(r); return;
+    if(lsGet('hangul-progress:'+n)!=null||r.hasPin){ setNick(r.nick||n,tryPin); mergeData(r.data); persist(); refreshAll(); return; }
+    showConfirm(r,rawPin); return;
   }
-  setNick(n);
+  setNick(n,rawPin);
   if(!r) setSync('サーバーに接続できませんでした。記録はこの端末に保存されます。','warn'); else pushApi();
 };
-function showConfirm(r){
+function showConfirm(r,newPin){
   const d=r.data||{}; const [hN,gN]=countHG(d.passed);
   $('#nickConfirmText').textContent=`「${r.nick}」さんの記録があります（ハングル ${hN}/4・文法 ${gN}/${NG}課）。あなたの記録ですか？`;
   $('#nickForm').hidden=true; $('#nickConfirm').hidden=false; setSync('');
-  $('#ncYes').onclick=()=>{ setNick(r.nick); mergeData(d); persist(); refreshAll(); setSync('✓ 記録を読み込みました。続きから始めましょう。','ok'); };
-  $('#ncNo').onclick=()=>{ $('#nickConfirm').hidden=true; $('#nickForm').hidden=false; $('#nick').value=''; $('#nick').focus(); setSync('その名前はほかの人が使っています。別のニックネームを入れてください（例：ゆうき2）。','warn'); };
+  $('#ncYes').onclick=()=>{ setNick(r.nick,newPin); mergeData(d); persist(); refreshAll(); setSync('✓ 記録を読み込みました。続きから始めましょう。','ok'); };
+  $('#ncNo').onclick=()=>{ $('#nickConfirm').hidden=true; $('#nickForm').hidden=false; $('#nick').value=''; $('#nickPin').value=''; $('#nick').focus(); setSync('その名前はほかの人が使っています。別のニックネームを入れてください（例：ゆうき2）。','warn'); };
 }
 $('#nick').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#nickSave').click(); } });
-$('#nickChange').onclick=()=>{ $('#nick').value=nick; $('#nickForm').hidden=false; $('#nickShow').hidden=true; $('#nick').focus(); };
+$('#nickPin').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#nickSave').click(); } });
+$('#nickChange').onclick=()=>{ $('#nick').value=nick; $('#nickPin').value=pin||''; $('#nickForm').hidden=false; $('#nickShow').hidden=true; $('#nickConfirm').hidden=true; $('#nickPinBox').hidden=true; $('#nick').focus(); };
 
-/* LINE contact */
-const LINE_URL='https://line.me/ti/p/JTNrwIZPVE';
+/* LINE contact (use a LINE Official Account URL when publishing broadly) & in-app browser notice */
+const LINE_URL=atob('aHR0cHM6Ly9saW5lLm1lL3RpL3AvSlROcndJWlBWRQ==');
 function setupLine(){ const fab=$('#lineFab'), foot=$('#lineFoot'); if(LINE_URL){ [fab,foot].forEach(a=>{ a.href=LINE_URL; a.hidden=false; }); } }
+function setupInAppBanner(){
+  const ua=navigator.userAgent||'';
+  const isLine=/Line\//i.test(ua);
+  const isInApp=isLine||/FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+  let dismissed=false; try{ dismissed=!!sessionStorage.getItem('inapp-dismissed'); }catch(e){}
+  if(!isInApp||dismissed) return;
+  const bn=$('#inappBanner'); bn.hidden=false;
+  if(isLine&&/^https?:/i.test(location.href)){
+    try{
+      const u=new URL(location.href); u.searchParams.set('openExternalBrowser','1');
+      const a=$('#inappOpenExt'); a.href=u.toString(); a.hidden=false;
+    }catch(e){}
+  }
+  $('#inappClose').onclick=()=>{ bn.hidden=true; try{ sessionStorage.setItem('inapp-dismissed','1'); }catch(e){} };
+}
 
 async function initStore(){
+  loadAudioManifest();
+  setupInAppBanner();
   const n0=lsGet('hangul-nick'); if(n0){ nick=n0; loadLocal(n0); }
   refreshAll(); setupLine();
   apiGet({action:'ping'}).then(async r=>{
     if(!r||!r.ok) return;
     apiOn=true; updateNickUI(); setSync();
     if(!nick) return;
-    try{ const s=await apiGet({action:'load',nick}); if(s&&s.ok&&s.exists){ mergeData(s.data); lsSet('hangul-progress:'+nick,JSON.stringify(prog)); lsSet('topik1-known:'+nick,JSON.stringify([...known])); refreshAll(); } }catch(e){}
+    try{
+      const s=await apiGet(pin?{action:'load',nick,pin}:{action:'load',nick});
+      if(s&&s.locked){ setSync('このニックネームはパスコードで保護されています。「変更」からパスコードを入れてください。','warn'); return; }
+      if(s&&s.ok&&s.exists){
+        mergeData(s.data);
+        lsSet('hangul-progress:'+nick,JSON.stringify(prog));
+        lsSet('topik1-known:'+nick,JSON.stringify([...known]));
+        lsSet('hangul-rev:'+nick,JSON.stringify(rev));
+        refreshAll();
+      }
+    }catch(e){}
     pushApi();
   }).catch(()=>{});
   const C=window.claude; if(!C||typeof C.use!=='function') return;
-  try{ const u=await C.use('user'); if(u && await u.canEdit()){ isTeacher=true; teacherBtn.hidden=false; applyLocks(); } }catch(e){}
+  try{ const u=await C.use('user'); if(u && await u.canEdit()){ isTeacher=true; applyLocks(); } }catch(e){}
 }
 initStore();
 </script>
