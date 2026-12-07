@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="日本語話者のためのTOPIK II（3〜6級）対策コース。3級文法10課・語彙・쓰기51〜54番作文トレーニング・ミニ模試・音声付き。">
+<meta name="description" content="日本語話者のためのTOPIK II（3〜6級）対策コース。3・4級文法20課・語彙・쓰기51〜54番作文トレーニング・ミニ模試・音声付き。">
 <meta name="theme-color" content="#2C6A60">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TOPIK II">
@@ -303,7 +303,7 @@ footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid
     <p class="lede" id="courseLede">TOPIK I を終えた方のための3〜6級コースです。間接話法・書き言葉（한다체）・쓰기 51〜54番作文・1題2問の長文読解まで順番に積み上げます。</p>
     <div class="lv-bar" id="lvBar" role="tablist" aria-label="級を選択">
       <button class="lv-btn on" type="button" data-lv="3">3級 <span class="tag">公開中</span></button>
-      <button class="lv-btn soon" type="button" data-lv="4">4級 <span class="tag">準備中</span></button>
+      <button class="lv-btn" type="button" data-lv="4">4級 <span class="tag">公開中</span></button>
       <button class="lv-btn soon" type="button" data-lv="5">5級 <span class="tag">準備中</span></button>
       <button class="lv-btn soon" type="button" data-lv="6">6級 <span class="tag">準備中</span></button>
     </div>
@@ -326,11 +326,11 @@ footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid
     <div class="tier-head"><b>TOPIK II 合格基準</b><span>300点満点（聞き取り・書き・読み各100点）</span></div>
     <div class="tier-grid">
       <div class="tier-box live"><b>3級 · 120点〜</b><span>中級① · 日常から社会・説明文へ</span></div>
-      <div class="tier-box"><b>4級 · 150点〜</b><span>中級② · 도표53番・ニュース一般</span></div>
+      <div class="tier-box live"><b>4級 · 150点〜</b><span>中級② · 도표53番・ニュース一般</span></div>
       <div class="tier-box"><b>5級 · 190点〜</b><span>上級① · 論説54番・時事評論</span></div>
       <div class="tier-box"><b>6級 · 230点〜</b><span>上級② · 専門・抽象文章・高得点作文</span></div>
     </div>
-    <div class="tier-foot">まずは <b>3級（10課＋単語160語＋쓰기51〜54番＋模試）</b> から順番に進められます。</div>
+    <div class="tier-foot"><b>3級・4級（各10課＋語彙＋쓰기51〜54番＋模試）</b> が公開中です。5・6級も順次追加されます。</div>
   </div>
 </header>
 
@@ -554,7 +554,13 @@ const QT={
   t2_order:['다음 글을 순서대로 맞게 배열한 것을 고르십시오.','次の文章を正しい順序に並べたものを選んでください。'],
   t2_same:['이 글의 내용과 같은 것을 고르십시오.','この文章の内容と合っているものを選んでください。'],
   t2_main:['이 글의 중심 생각을 고르십시오.','この文章の中心となる考えを選んでください。'],
-  t2_blank2:['㉠에 들어갈 알맞은 말을 고르십시오.','㉠に入る最も適切な言葉を選んでください。']
+  t2_blank2:['㉠에 들어갈 알맞은 말을 고르십시오.','㉠に入る最も適切な言葉を選んでください。'],
+  t2_news:['다음 뉴스를 듣고 내용과 같은 것을 고르십시오.','ニュースを聞いて、内容と合っているものを選んでください。'],
+  t2_title:['다음 신문 기사의 제목을 가장 잘 설명한 것을 고르십시오.','次の新聞記事の見出しを最もよく説明したものを選んでください。'],
+  t2_insert:['글의 흐름으로 보아 주어진 문장이 들어가기에 가장 알맞은 곳을 고르십시오.','文章の流れから見て、与えられた文が入る最も適切な場所を選んでください。'],
+  t2_mood:['밑줄 친 부분에 나타난 화자의 심정으로 알맞은 것을 고르십시오.','下線部に表れた話し手の心情として適切なものを選んでください。'],
+  t2_dtopic:['두 사람이 무엇에 대해 이야기하고 있습니까?','二人は何について話していますか。'],
+  t2_datt:['남자의 태도로 가장 알맞은 것을 고르십시오.','男性の態度として最も適切なものを選んでください。']
 };
 const WHO={'남':'男性','여':'女性'};
 const QN=10, PASS=8, GAP=[0,1,2,4,8,16];
@@ -711,7 +717,7 @@ function makeQuiz(cfg){
       const s=revStats();
       box.append(h('p','qdesc','1セット10問。覚えた度合いに応じて 1日後→2日後→4日後→8日後 と間隔が広がります。'));
       const rs=h('div','rstats'); [['復習待ち',s.due+' 語'],['学習中',s.learning+' 語'],['定着',s.solid+' 語'],['連続',s.streak+' 日']].forEach(([a,b])=>{ const sp=h('span',null,a+' '); sp.append(h('b',null,b)); rs.append(sp); }); box.append(rs);
-      const b=h('button','btn',s.due?'復習を始める':'新しい単語を覚える'); b.type='button'; b.onclick=start; box.append(h('div','row')).firstChild?.remove?.(); const r=h('div','row'); r.append(b); box.append(r); return;
+      const b=h('button','btn',s.due?'復習を始める':'新しい単語を覚える'); b.type='button'; b.onclick=start; const r=h('div','row'); r.append(b); box.append(r); return;
     }
     if(mode==='mistakes'){
       const cnt=Object.keys(state.mistakes.items).length;
@@ -1002,17 +1008,18 @@ function renderMocks(){
 
 function renderLevelData(){
   $('#soonBox').hidden=true; $('#courseBody').hidden=false;
+  $('#grammarDesc').textContent=`${DATA.title}（${DATA.targetScore}）— ${DATA.summary}`;
   renderGrammar(); renderVocab(); renderWriting(); renderMocks(); syncTeacherUi(); updateNickUI();
 }
 
 const ROADMAP={
-  4:{title:'TOPIK II 4級（中級②）— 順次公開予定',desc:'予定カリキュラム：敬語・使役応用・推量・接続表現（-는 바람에 発展・-(으)ㄹ 뿐만 아니라 比較・-던/았었던）10課、쓰기53番（増加・減少・円グラフ比較）演習、ニュース聞き取り・長文読解模試。'},
+  4:{title:'TOPIK II 4級（中級②）— 順次公開予定',desc:'予定カリキュラム：敬語・使役応用・推量・接続表現10課、쓰기53番（図表）演習、ニュース聞き取り・長文読解模試。'},
   5:{title:'TOPIK II 5級（上級①）— 順次公開予定',desc:'予定カリキュラム：文語表現（-는 바・-(으)로 인해・-(으)ㅁ에 따라）、慣用句・四字熟語、쓰기54番（600〜700字 構成・賛否論述）テンプレート、時事評論読解。'},
   6:{title:'TOPIK II 6級（上級②）— 順次公開予定',desc:'予定カリキュラム：抽象・専門語彙、文語助詞・接続語尾、長文推論（筆者の態度・意図・1題3問）、쓰기54番 高得点添削チェック。'}
 };
 
 async function selectLevel(lv){
-  curLv=lv;
+  curLv=lv; lsSet('topik2-lv',String(lv));
   document.querySelectorAll('.lv-btn').forEach(b=>b.classList.toggle('on',+b.dataset.lv===lv));
   audioMap={}; DATA=null;
   loadState();
@@ -1035,7 +1042,9 @@ async function selectLevel(lv){
 
 document.querySelectorAll('.lv-btn').forEach(b=>{ b.onclick=()=>selectLevel(+b.dataset.lv); });
 if('serviceWorker' in navigator && location.protocol==='https:'){ try{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }catch(e){} }
-selectLevel(3);
+const urlLv=+new URLSearchParams(location.search).get('lv');
+const initLv=(urlLv>=3&&urlLv<=6)?urlLv:(+(lsGet('topik2-lv')||3));
+selectLevel((initLv>=3&&initLv<=6)?initLv:3);
 </script>
 
 </body>
