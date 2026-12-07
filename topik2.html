@@ -18,13 +18,14 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "TOPIK II（3〜6級）｜ハングルからTOPIKまで", "alternateName": "토픽 II 3급~6급 코스", "description": "日本語話者のためのTOPIK II（3〜6級）対策コース。間接話法・書き言葉・쓰기（51〜54番作文）文字数トレーニング・1題2問ミニ模試・音声付き。", "url": "https://renatusauctor.github.io/hangul-topik/topik2.html", "inLanguage": ["ja", "ko"], "isAccessibleForFree": true, "educationalLevel": "Intermediate to Advanced (TOPIK II Level 3-6)", "provider": {"@type": "Organization", "name": "Renatus Auctor", "url": "https://renatusauctor.github.io/hangul-topik/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "TOPIK II（3〜6級）｜ハングルからTOPIKまで", "alternateName": "토픽 II 3급~6급 코스", "description": "日本語話者のためのTOPIK II（3〜6級）対策コース。全40課・語彙640語・쓰기51〜54番作文トレーニング・1題2問/3問ミニ模試・音声356収録。", "url": "https://renatusauctor.github.io/hangul-topik/topik2.html", "inLanguage": ["ja", "ko"], "isAccessibleForFree": true, "educationalLevel": "Intermediate to Advanced (TOPIK II Level 3-6)", "provider": {"@type": "Organization", "name": "Renatus Auctor", "url": "https://renatusauctor.github.io/hangul-topik/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TOPIK I（1・2級）", "item": "https://renatusauctor.github.io/hangul-topik/"}, {"@type": "ListItem", "position": 2, "name": "TOPIK II（3〜6級）", "item": "https://renatusauctor.github.io/hangul-topik/topik2.html"}]}]}</script>
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>TOPIK II（3〜6級）｜ハングルからTOPIKまで</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Shippori+Mincho:wght@500;700&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Shippori+Mincho:wght@500;700&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Shippori+Mincho:wght@500;700&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
 <style>
 :root{
   --paper:#F2F5F3; --surface:#FFFFFF; --ink:#17201E; --muted:#56635F; --line:#D5DEDA;
@@ -277,6 +278,16 @@ tr:last-child td{border-bottom:0}
 footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 
+.speed-btn{flex:none;min-height:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--celadon);white-space:nowrap}
+.inapp-warn{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px;line-height:1.55}
+.inapp-warn strong{color:var(--amber)}
+.quiz .listen.pulse{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+.w-lint{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--amber-soft);color:var(--amber);font-size:13px;font-weight:500}
+.load-note{font-size:14px;color:var(--muted);margin:14px 0}
+.w{content-visibility:auto;contain-intrinsic-size:auto 74px}
+.vstat,.rstats b,.chart-row b,.tier-box b{font-variant-numeric:tabular-nums}
+p{text-wrap:pretty}
+@media (hover:hover){.lv-btn:hover,.gexi:hover,.gw:hover,.quiz .ch:not(:disabled):hover,.tpl-chip:hover,.speed-btn:hover,.theme-btn:hover{border-color:var(--celadon)}}
 @media (max-width:720px){
   body{font-size:15px}
   .hero{grid-template-columns:1fr;padding-block:24px 20px;gap:20px}
@@ -302,10 +313,10 @@ footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid
     <h1>TOPIK II（3〜6級）<small class="ko" lang="ko" translate="no">토픽 II 3급~6급 코스</small></h1>
     <p class="lede" id="courseLede">TOPIK I を終えた方のための3〜6級コースです。間接話法・書き言葉（한다체）・쓰기 51〜54番作文・1題2問の長文読解まで順番に積み上げます。</p>
     <div class="lv-bar" id="lvBar" role="tablist" aria-label="級を選択">
-      <button class="lv-btn on" type="button" data-lv="3">3級 <span class="tag">公開中</span></button>
-      <button class="lv-btn" type="button" data-lv="4">4級 <span class="tag">公開中</span></button>
-      <button class="lv-btn" type="button" data-lv="5">5級 <span class="tag">公開中</span></button>
-      <button class="lv-btn" type="button" data-lv="6">6級 <span class="tag">公開中</span></button>
+      <button class="lv-btn on" type="button" role="tab" aria-selected="true" data-lv="3">3級 <span class="tag">公開中</span></button>
+      <button class="lv-btn" type="button" role="tab" aria-selected="false" data-lv="4">4級 <span class="tag">公開中</span></button>
+      <button class="lv-btn" type="button" role="tab" aria-selected="false" data-lv="5">5級 <span class="tag">公開中</span></button>
+      <button class="lv-btn" type="button" role="tab" aria-selected="false" data-lv="6">6級 <span class="tag">公開中</span></button>
     </div>
     <div class="learner" id="learner">
       <div id="nickForm">
@@ -334,6 +345,16 @@ footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid
   </div>
 </header>
 
+<div class="wrap" id="inappBanner" hidden>
+  <div class="inapp-warn">
+    <p><strong>音声が出ないとき：</strong>LINEなどのアプリ内ブラウザでは音声が再生されないことがあります。右下のメニューから Safari / Chrome で開くと安定します。</p>
+    <div class="row">
+      <a class="btn sm" id="inappOpenExt" hidden>Safari / Chrome で開く</a>
+      <button class="btn ghost sm" id="inappClose" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <nav class="rail" aria-label="学習メニュー">
   <div class="wrap rail-inner">
     <ol id="rail">
@@ -343,11 +364,13 @@ footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid
       <li><a href="#t2-mock"><span>4</span>ミニ模試</a></li>
       <li><a href="#t2-mistakes"><span>5</span>弱点復習</a></li>
     </ol>
+    <button class="speed-btn" id="speedBtn" type="button" aria-label="音声の再生速度を切り替え">1.0×</button>
     <button class="theme-btn" id="themeToggle" type="button" aria-label="ダーク・ライト表示を切り替え">☾</button>
   </div>
 </nav>
 
 <main class="wrap" id="main">
+  <p class="load-note" id="loadNote" aria-live="polite" hidden></p>
   <div class="soon-box" id="soonBox" hidden></div>
 
   <div id="courseBody">
@@ -426,6 +449,11 @@ footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid
         </div>
       </div>
       <div id="mockSlots"></div>
+      <div class="wcard" id="pastExamBox" style="margin-top:20px">
+        <div class="wcard-top"><div><span class="wtag">仕上げ</span> 過去問で実戦練習（기출문제）</div><span class="wstyle">公式無料公開</span></div>
+        <p class="qdesc">国立国際教育院の公式サイトで、TOPIK II の過去問（聞き取り60分・書き50分・読解70分）を画面上でそのまま解けます。3級（120点）・4級（150点）・5級（190点）・6級（230点）の合格ラインを目標に挑戦しましょう。</p>
+        <div class="row"><a class="btn sm" href="https://www.topik.go.kr/TWSTDY/TWSTDY0080.do" target="_blank" rel="noopener">公式サイトの過去問ページを開く</a></div>
+      </div>
     </section>
 
     <section class="step" id="t2-mistakes">
@@ -445,6 +473,9 @@ footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid
   <p>TOPIK II は聞き取り・書き・読みの3領域（合計300点）で評価されます。3級を固めたあと、4・5・6級データもこのページへ順番に追加されます。</p>
   <div class="ctl">
     <a class="btn ghost sm" href="./">← TOPIK I（1・2級）に戻る</a>
+    <button class="btn ghost sm" id="exportBtn" type="button">記録を書き出す（JSON）</button>
+    <button class="btn ghost sm" id="importBtn" type="button">記録を読み込む</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
     <button class="btn ghost sm" id="teacherBtn" type="button" hidden>先生用：すべて開く</button>
     <button class="btn ghost sm" id="resetBtn" type="button">記録をリセット</button>
   </div>
@@ -482,9 +513,18 @@ function renderRichKo(el,str){
   if(btn) btn.onclick=()=>{ const next=isDarkNow()?'light':'dark'; document.documentElement.dataset.theme=next; try{ localStorage.setItem('hangul-theme',next); }catch(e){} sync(); };
 })();
 
-/* audio: level static MP3 manifest + Web Speech fallback */
+/* audio: level static MP3 manifest + Web Speech fallback + playback speed */
 const synth=window.speechSynthesis;
 let koVoice=null, koMale=null, koFemale=null, voicesLoaded=false, audioMap={}, audioSeqId=0;
+const SPEEDS=[1,0.85,1.15];
+let playRate=+localStorage.getItem('hangul-speed')||1;
+if(!SPEEDS.includes(playRate)) playRate=1;
+(function initSpeed(){
+  const sb=$('#speedBtn'); if(!sb) return;
+  const sync=()=>{ sb.textContent=playRate+'×'; sb.title='音声速度を切り替え（現在 '+playRate+'倍）'; };
+  sync();
+  sb.onclick=()=>{ playRate=SPEEDS[(SPEEDS.indexOf(playRate)+1)%SPEEDS.length]; try{ localStorage.setItem('hangul-speed',String(playRate)); }catch(e){} sync(); };
+})();
 const audioEl=typeof Audio!=='undefined'?new Audio():null;
 if(audioEl) audioEl.preload='none';
 function pickVoice(){
@@ -497,7 +537,7 @@ function pickVoice(){
   }catch(e){}
 }
 if(synth){ pickVoice(); synth.onvoiceschanged=pickVoice; }
-function utter(t,voice){ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=.88; if(voice||koVoice) u.voice=voice||koVoice; return u; }
+function utter(t,voice){ const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=Math.max(0.5,Math.min(1.5,0.88*playRate)); if(voice||koVoice) u.voice=voice||koVoice; return u; }
 function canSpeak(keys){
   if(typeof keys==='string'&&audioMap[keys]) return true;
   if(Array.isArray(keys)&&keys.length&&keys.every(k=>audioMap[k])) return true;
@@ -509,7 +549,7 @@ function playFile(src,el,myId){
   return new Promise(res=>{
     let done=false; const fin=s=>{ if(done) return; done=true; audioEl.onended=audioEl.onerror=null; if(el) el.classList.remove('playing'); res(s); };
     if(el) el.classList.add('playing');
-    audioEl.onended=()=>fin('ok'); audioEl.onerror=()=>fin('err'); audioEl.src=src;
+    audioEl.onended=()=>fin('ok'); audioEl.onerror=()=>fin('err'); audioEl.src=src; audioEl.playbackRate=playRate;
     try{ const p=audioEl.play(); if(p&&typeof p.then==='function') p.catch(e=>fin(e&&e.name==='NotAllowedError'?'blocked':'err')); }catch(e){ fin('err'); }
     setTimeout(()=>{ if(myId!==audioSeqId) fin('cancel'); },20000);
   });
@@ -750,30 +790,32 @@ function makeQuiz(cfg){
     activeQuizBox=box; const q=qs[i]; box.textContent='';
     const hd=h('div','qh'); hd.append(h('div','qt',title),h('div','qmeta',metaText())); box.append(hd);
     const bar=h('div','bar'); const fill=h('i'); fill.style.width=(i/qs.length*100)+'%'; bar.append(fill); box.append(bar);
-    if(q.inst){ const ins=h('div','qinst',q.inst); ins.lang='ko'; box.append(ins); }
+    if(q.inst){ const ins=h('div','qinst',q.inst); ins.lang='ko'; ins.translate=false; box.append(ins); }
     box.append(h('div','qsub',q.sub));
     const hasAudio=!!(q.say&&canSpeak(q.audioKeys||q.say));
     if(hasAudio){
-      const lb=h('button','btn ghost listen','▶ 音声を聞く'); lb.type='button'; lb.onclick=()=>play(q); box.append(lb);
-      if(fromGesture) play(q);
+      const lb=h('button','btn ghost listen','▶ 音声を聞く'); lb.type='button';
+      lb.onclick=()=>{ lb.classList.remove('pulse'); lb.textContent='▶ 音声を聞く'; return play(q); };
+      box.append(lb);
+      if(fromGesture){ const pr=play(q); if(pr&&typeof pr.then==='function') pr.then(ok=>{ if(ok===false){ lb.classList.add('pulse'); lb.textContent='▶ タップして音声を聞く'; } }); }
     }else if(q.pass||q.say){
-      const p=h('div','qpass'); p.lang='ko'; renderRichKo(p,q.pass||q.script||q.say); box.append(p);
+      const p=h('div','qpass'); p.lang='ko'; p.translate=false; renderRichKo(p,q.pass||q.script||q.say); box.append(p);
     }else{
-      const p=h('div','qp'+(q.ps?' kos':'')); p.lang='ko'; renderRichKo(p,q.prompt); box.append(p);
+      const p=h('div','qp'+(q.ps?' kos':'')); p.lang='ko'; p.translate=false; renderRichKo(p,q.prompt); box.append(p);
     }
     if(q.hint) box.append(h('div','qhint',q.hint));
     const long=q.choices.some(c=>c.length>9); const grid=h('div','choices'+(long?' long':''));
     const fb=h('div','fb'); fb.setAttribute('aria-live','polite');
     const next=h('button','btn next',i<qs.length-1?'次の問題':'結果を見る'); next.type='button'; next.hidden=true;
     q.choices.forEach(c=>{
-      const b=h('button','ch'+(q.ck?' kos':''),c); b.type='button'; if(q.ck) b.lang='ko';
+      const b=h('button','ch'+(q.ck?' kos':''),c); b.type='button'; if(q.ck){ b.lang='ko'; b.translate=false; }
       b.onclick=()=>{
         const ok=c===q.answer;
         grid.querySelectorAll('button').forEach(x=>{ x.disabled=true; if(x.textContent===q.answer) x.classList.add('ok'); });
         fb.textContent='';
         if(ok){ score++; fb.append(h('b','ok','正解！ ')); if(mode==='mistakes'&&q.mid&&state.mistakes.items[q.mid]){ delete state.mistakes.items[q.mid]; state.mistakes.ts=Date.now(); cleared++; saveState(); } }
         else{ b.classList.add('ng'); wrong.push(q); fb.append(h('b','ng','不正解　')); fb.append(document.createTextNode('正解：'+q.answer+'　')); if(mode!=='review'&&mode!=='mistakes'&&!q.wk) recordMistake(q); }
-        if(q.script&&hasAudio){ const sc=h('span','qscript',q.script); sc.lang='ko'; fb.append(sc); }
+        if(q.script&&hasAudio){ const sc=h('span','qscript',q.script); sc.lang='ko'; sc.translate=false; fb.append(sc); }
         if(q.explain) fb.append(h('span','ex',q.explain));
         if(q.wk){ srs(q.wk,ok,mode==='review'); saveState(); }
         if(q.after) speak(q.after);
@@ -845,9 +887,9 @@ function renderGrammar(){
       u.pat.forEach(([f,m])=>{ const tr=h('tr'); tr.append(td(null,f,'gform'),td(null,m)); tbody.append(tr); });
       tb.append(tbody); tw.append(tb); b.append(tw);
       b.append(h('h4',null,'例文（タップで音声）'));
-      const exs=h('div','gex'); u.ex.forEach(([ko,jp])=>{ const bt=h('button','gexi'); bt.type='button'; bt.append(h('span','ko',ko),h('small',null,jp)); bt.onclick=()=>speak(ko,bt); exs.append(bt); }); b.append(exs);
+      const exs=h('div','gex'); u.ex.forEach(([ko,jp])=>{ const bt=h('button','gexi'); bt.type='button'; const sp=h('span','ko',ko); sp.lang='ko'; sp.translate=false; bt.append(sp,h('small',null,jp)); bt.onclick=()=>speak(ko,bt); exs.append(bt); }); b.append(exs);
       b.append(h('h4',null,'この課の単語（タップで音声）'));
-      const vs=h('div','gvoc'); u.voc.forEach(w=>{ const bt=h('button','gw'); bt.type='button'; const sm=h('small',null,w.m); if(w.hj) sm.append(h('i','hj',w.hj)); bt.append(h('b',null,w.k),sm); bt.onclick=()=>speak(w.k,bt); vs.append(bt); }); b.append(vs);
+      const vs=h('div','gvoc'); u.voc.forEach(w=>{ const bt=h('button','gw'); bt.type='button'; const kb=h('b',null,w.k); kb.lang='ko'; kb.translate=false; const sm=h('small',null,w.m); if(w.hj) sm.append(h('i','hj',w.hj)); bt.append(kb,sm); bt.onclick=()=>speak(w.k,bt); vs.append(bt); }); b.append(vs);
       b.append(makeQuiz({id:'g'+k,key:'g'+k,title:`第${k+1}課 ${u.t}`,passScore:PASS,mode:'grammar',k}));
       d.append(b);
     });
@@ -882,7 +924,7 @@ function renderVocab(){
     const list=pool(); const grid=$('#vgrid'); grid.textContent=''; grid.classList.toggle('hide-mean',hideM);
     list.slice(0,limit).forEach(w=>{
       const d=h('div','w'+(known.has(w.k)?' known':''));
-      const k=h('button','k',w.k); k.type='button'; k.onclick=()=>speak(w.k,d);
+      const k=h('button','k',w.k); k.type='button'; k.lang='ko'; k.translate=false; k.onclick=()=>speak(w.k,d);
       const m=h('button','m',w.m); m.type='button'; if(w.hj) m.append(h('span','hj',w.hj)); m.onclick=()=>{ if(hideM) m.classList.toggle('show'); };
       const t=h('span','t',w.t);
       const done=h('button','done','✓'); done.type='button'; done.setAttribute('aria-label',w.k+'を覚えた');
@@ -913,8 +955,8 @@ function normKo(s){ return String(s||'').trim().replace(/[.?!,\s]+$/g,'').replac
 function renderWriting(){
   const sPane=$('#wShortPane'), lPane=$('#wLongPane');
   sPane.textContent=''; lPane.textContent='';
-  $('#tabWShort').onclick=()=>{ $('#tabWShort').classList.add('on'); $('#tabWLong').classList.remove('on'); sPane.hidden=false; lPane.hidden=true; };
-  $('#tabWLong').onclick=()=>{ $('#tabWLong').classList.add('on'); $('#tabWShort').classList.remove('on'); lPane.hidden=false; sPane.hidden=true; };
+  $('#tabWShort').onclick=()=>{ $('#tabWShort').classList.add('on'); $('#tabWLong').classList.remove('on'); $('#tabWShort').setAttribute('aria-selected','true'); $('#tabWLong').setAttribute('aria-selected','false'); sPane.hidden=false; lPane.hidden=true; };
+  $('#tabWLong').onclick=()=>{ $('#tabWLong').classList.add('on'); $('#tabWShort').classList.remove('on'); $('#tabWLong').setAttribute('aria-selected','true'); $('#tabWShort').setAttribute('aria-selected','false'); lPane.hidden=false; sPane.hidden=true; };
 
   (DATA.writing?.short||[]).forEach(task=>{
     const card=h('div','wcard');
@@ -922,7 +964,7 @@ function renderWriting(){
     const l=h('div',null); l.append(h('span','wtag',task.no),document.createTextNode(' '+task.title));
     top.append(l,h('span','wstyle',task.style)); card.append(top);
     card.append(h('p','qdesc',task.jpSummary));
-    const ps=h('div','wpass',task.passage); ps.lang='ko'; card.append(ps);
+    const ps=h('div','wpass',task.passage); ps.lang='ko'; ps.translate=false; card.append(ps);
     const blanks=h('div','wblanks');
     const saved=state.writing.short[task.id]||{};
     task.blanks.forEach((b,bi)=>{
@@ -969,24 +1011,29 @@ function renderWriting(){
     const saved=state.writing.long[task.id]||{}; ta.value=saved.text||'';
     const chips=h('div','tpl-chips');
     (task.templates||[]).forEach(([ko,jp])=>{
-      const b=h('button','tpl-chip'); b.type='button'; b.append(h('b',null,ko),h('span',null,jp));
+      const b=h('button','tpl-chip'); b.type='button'; const kb=h('b',null,ko); kb.lang='ko'; kb.translate=false; b.append(kb,h('span',null,jp));
       b.onclick=()=>{ const st=ta.selectionStart||ta.value.length, ed=ta.selectionEnd||ta.value.length; ta.value=ta.value.slice(0,st)+ko+' '+ta.value.slice(ed); ta.focus(); syncCount(); };
       chips.append(b);
     });
     const cntBar=h('div','w-count'); const cntTxt=h('span',null,''); const badge=h('span','w-badge','');
+    const lint=h('div','w-lint'); lint.hidden=true;
     cntBar.append(cntTxt,badge);
     function syncCount(){
-      const n=ta.value.length;
-      cntTxt.textContent=`現在 ${n} 字 / 目安 ${task.minChars}〜${task.maxChars} 字`;
+      const v=ta.value, n=v.length, noSp=v.replace(/\s/g,'').length;
+      cntTxt.textContent=`現在 ${n} 字（空白除く ${noSp} 字） / 目安 ${task.minChars}〜${task.maxChars} 字`;
       if(n<task.minChars){ badge.className='w-badge'; badge.textContent=`あと ${task.minChars-n} 字`; }
       else if(n<=task.maxChars){ badge.className='w-badge ok'; badge.textContent='✓ 規定字数内'; }
       else{ badge.className='w-badge over'; badge.textContent=`${n-task.maxChars} 字オーバー`; }
-      state.writing.long[task.id]=Object.assign(state.writing.long[task.id]||{},{text:ta.value}); saveState();
+      const polite=/(?:요|습니다|ㅂ니다|세요)[.?!\s]*(?:\n|$)/.test(v);
+      lint.hidden=!polite;
+      if(polite) lint.textContent='注意：53・54番は書き言葉「한다체（-다 / -ㄴ다 / -는다）」で書きます（요・습니다 は減点対象です）。';
+      state.writing.long[task.id]=Object.assign(state.writing.long[task.id]||{},{text:v}); saveState();
     }
     ta.addEventListener('input',syncCount);
 
     const modelBox=h('div','note'); modelBox.hidden=true; modelBox.style.marginTop='10px';
-    modelBox.append(h('b',null,'模範解答（한다체）：'),h('p','wpass',task.model),h('p','qdesc',task.modelJp));
+    const mp=h('p','wpass',task.model); mp.lang='ko'; mp.translate=false;
+    modelBox.append(h('b',null,'模範解答（한다체）：'),mp,h('p','qdesc',task.modelJp));
     const mBtn=h('button','btn ghost sm','模範解答・日本語訳を見る'); mBtn.type='button'; mBtn.onclick=()=>{ modelBox.hidden=!modelBox.hidden; };
     const r=h('div','row'); r.append(mBtn);
 
@@ -997,7 +1044,7 @@ function renderWriting(){
       lb.append(cb,document.createTextNode(c)); rub.append(lb);
     });
 
-    card.append(chips,ta,cntBar,r,modelBox,rub); lPane.append(card);
+    card.append(chips,ta,cntBar,lint,r,modelBox,rub); lPane.append(card);
     syncCount();
   });
 }
@@ -1022,9 +1069,13 @@ const ROADMAP={
 
 async function selectLevel(lv){
   curLv=lv; lsSet('topik2-lv',String(lv));
-  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.toggle('on',+b.dataset.lv===lv));
+  document.querySelectorAll('.lv-btn').forEach(b=>{
+    const on=+b.dataset.lv===lv;
+    b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+  });
   audioMap={}; DATA=null;
   loadState();
+  const ln=$('#loadNote'); if(ln){ ln.hidden=false; ln.textContent=`${lv}級の教材を読み込んでいます…`; }
   try{
     const res=await fetch(`data/topik2-lv${lv}.json`);
     if(!res.ok) throw new Error('not_ready');
@@ -1032,8 +1083,10 @@ async function selectLevel(lv){
     if(DATA.audioManifest){
       try{ const ar=await fetch(DATA.audioManifest); if(ar.ok) audioMap=await ar.json(); }catch(e){}
     }
+    if(ln) ln.hidden=true;
     renderLevelData();
   }catch(e){
+    if(ln) ln.hidden=true;
     const rm=ROADMAP[lv]||{title:`TOPIK II ${lv}級 — 準備中`,desc:'順次公開予定です。'};
     $('#courseBody').hidden=true;
     const sb=$('#soonBox'); sb.hidden=false; sb.textContent='';
@@ -1041,6 +1094,53 @@ async function selectLevel(lv){
     const r=h('div','row'); const back=h('button','btn','3級（公開中）に戻る'); back.type='button'; back.onclick=()=>selectLevel(3); r.append(back); sb.append(r);
   }
 }
+
+(function setupScrollSpy(){
+  const links=[...document.querySelectorAll('#rail a')];
+  if(!links.length||typeof IntersectionObserver!=='function') return;
+  const setActive=id=>links.forEach(a=>{ const on=a.getAttribute('href')==='#'+id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); });
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting) setActive(e.target.id); }); },{rootMargin:'-22% 0px -68% 0px'});
+  links.forEach(a=>{ const sec=$(a.getAttribute('href')); if(sec) io.observe(sec); });
+})();
+
+(function setupInAppBanner(){
+  const ua=navigator.userAgent||'';
+  const isLine=/Line\//i.test(ua);
+  const isInApp=isLine||/FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+  let dis=false; try{ dis=!!sessionStorage.getItem('inapp-dismissed'); }catch(e){}
+  if(!isInApp||dis) return;
+  const bn=$('#inappBanner'); if(!bn) return; bn.hidden=false;
+  if(isLine&&/^https?:/i.test(location.href)){
+    try{ const u=new URL(location.href); u.searchParams.set('openExternalBrowser','1'); const a=$('#inappOpenExt'); a.href=u.toString(); a.hidden=false; }catch(e){}
+  }
+  $('#inappClose').onclick=()=>{ bn.hidden=true; try{ sessionStorage.setItem('inapp-dismissed','1'); }catch(e){} };
+})();
+
+(function setupBackup(){
+  const exp=$('#exportBtn'), imp=$('#importBtn'), file=$('#importFile');
+  if(exp) exp.onclick=()=>{
+    const dump={};
+    try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('topik2-state-v1:')) dump[k]=parseJ(localStorage.getItem(k),{}); } }catch(e){}
+    const blob=new Blob([JSON.stringify({app:'hangul-topik2',exportedAt:new Date().toISOString(),nick,data:dump},null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`topik2-backup-${nick||'guest'}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  if(imp&&file){
+    imp.onclick=()=>file.click();
+    file.onchange=()=>{
+      const f=file.files&&file.files[0]; if(!f) return;
+      const rd=new FileReader();
+      rd.onload=()=>{
+        try{
+          const obj=JSON.parse(String(rd.result||'{}'));
+          if(!obj||obj.app!=='hangul-topik2'||!obj.data) throw new Error('invalid');
+          Object.keys(obj.data).forEach(k=>{ if(k.startsWith('topik2-state-v1:')) lsSet(k,JSON.stringify(obj.data[k])); });
+          loadState(); renderLevelData(); $('#syncState').textContent='✓ バックアップから記録を読み込みました。';
+        }catch(e){ $('#syncState').textContent='読み込めませんでした（正しいバックアップJSONではありません）。'; }
+      };
+      rd.readAsText(f); file.value='';
+    };
+  }
+})();
 
 document.querySelectorAll('.lv-btn').forEach(b=>{ b.onclick=()=>selectLevel(+b.dataset.lv); });
 if('serviceWorker' in navigator && location.protocol==='https:'){ try{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }catch(e){} }

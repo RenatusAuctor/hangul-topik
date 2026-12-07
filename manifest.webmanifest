@@ -1,7 +1,7 @@
 {
   "name": "ハングルからTOPIKまで",
   "short_name": "ハングル→TOPIK",
-  "description": "日本語話者のための韓国語入門。ハングルからTOPIK I文法22課・ミニ模試・単語帳まで。",
+  "description": "日本語話者のための韓国語学習サイト。ハングルからTOPIK I（1・2級）・TOPIK II（3〜6級）・쓰기作文・模試・音声まで。",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F2F5F3",
