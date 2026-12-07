@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hangul-topik-v5';
+const CACHE_NAME = 'hangul-topik-v6';
 const SHELL = [
   './',
   './index.html',

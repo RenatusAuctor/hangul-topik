@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="日本語話者のためのTOPIK II（3〜6級）対策コース。3〜5級文法30課・語彙・쓰기51〜54番作文トレーニング・ミニ模試・音声付き。">
+<meta name="description" content="日本語話者のためのTOPIK II（3〜6級）対策コース。3〜6級全40課・語彙・쓰기51〜54番作文トレーニング・ミニ模試・音声付き。">
 <meta name="theme-color" content="#2C6A60">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TOPIK II">
@@ -305,7 +305,7 @@ footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid
       <button class="lv-btn on" type="button" data-lv="3">3級 <span class="tag">公開中</span></button>
       <button class="lv-btn" type="button" data-lv="4">4級 <span class="tag">公開中</span></button>
       <button class="lv-btn" type="button" data-lv="5">5級 <span class="tag">公開中</span></button>
-      <button class="lv-btn soon" type="button" data-lv="6">6級 <span class="tag">準備中</span></button>
+      <button class="lv-btn" type="button" data-lv="6">6級 <span class="tag">公開中</span></button>
     </div>
     <div class="learner" id="learner">
       <div id="nickForm">
@@ -328,9 +328,9 @@ footer{padding-block:36px;color:var(--muted);font-size:13px;border-top:1px solid
       <div class="tier-box live"><b>3級 · 120点〜</b><span>中級① · 日常から社会・説明文へ</span></div>
       <div class="tier-box live"><b>4級 · 150点〜</b><span>中級② · 도표53番・ニュース一般</span></div>
       <div class="tier-box live"><b>5級 · 190点〜</b><span>上級① · 論説54番・時事評論</span></div>
-      <div class="tier-box"><b>6級 · 230点〜</b><span>上級② · 専門・抽象文章・高得点作文</span></div>
+      <div class="tier-box live"><b>6級 · 230点〜</b><span>上級② · 専門・抽象文章・高得点作文</span></div>
     </div>
-    <div class="tier-foot"><b>3〜5級（各10課＋語彙＋쓰기51〜54番＋模試）</b> が公開中です。6級も順次追加されます。</div>
+    <div class="tier-foot"><b>3〜6級（全40課＋語彙640語＋쓰기51〜54番＋模試8セット）</b> がすべて公開中です。目標級から始められます。</div>
   </div>
 </header>
 
@@ -560,7 +560,9 @@ const QT={
   t2_insert:['글의 흐름으로 보아 주어진 문장이 들어가기에 가장 알맞은 곳을 고르십시오.','文章の流れから見て、与えられた文が入る最も適切な場所を選んでください。'],
   t2_mood:['밑줄 친 부분에 나타난 화자의 심정으로 알맞은 것을 고르십시오.','下線部に表れた話し手の心情として適切なものを選んでください。'],
   t2_dtopic:['두 사람이 무엇에 대해 이야기하고 있습니까?','二人は何について話していますか。'],
-  t2_datt:['남자의 태도로 가장 알맞은 것을 고르십시오.','男性の態度として最も適切なものを選んでください。']
+  t2_datt:['남자의 태도로 가장 알맞은 것을 고르십시오.','男性の態度として最も適切なものを選んでください。'],
+  t2_purpose:['필자가 이 글을 쓴 목적으로 알맞은 것을 고르십시오.','筆者がこの文章を書いた目的として適切なものを選んでください。'],
+  t2_att:['밑줄 친 부분에 나타난 필자의 태도로 알맞은 것을 고르십시오.','下線部に表れた筆者の態度として適切なものを選んでください。']
 };
 const WHO={'남':'男性','여':'女性'};
 const QN=10, PASS=8, GAP=[0,1,2,4,8,16];
@@ -698,7 +700,7 @@ function recordMistake(q){
 function buildMock(m,mockIdx){
   return m.q.map(([ty,body,c,a,x,pair],qi)=>{
     const dlg=Array.isArray(body); const aqi=Array.isArray(pair)?pair[0]-1:qi;
-    const tag=Array.isArray(pair)?`【問${pair[0]}・${pair[1]} 共通${dlg?'会話':'文章'}（${qi===pair[0]-1?'1問目':'2問目'}）】`:'';
+    const tag=Array.isArray(pair)?`【問${pair[0]}〜${pair[1]} 共通${dlg?'会話':'文章'}（${qi-(pair[0]-1)+1}問目）】`:'';
     return {sub:tag+QT[ty][1],inst:QT[ty][0],say:dlg?body:null,audioKeys:dlg?body.map((_,li)=>'m'+mockIdx+'_'+aqi+'_'+li):null,script:dlg?body.map(([w,t])=>WHO[w]+'：'+t).join('\n'):null,pass:dlg?null:body,answer:c[a],choices:c,ck:true,cs:true,explain:x};
   });
 }
